@@ -1,0 +1,24 @@
+# emacs
+*.elc
+*.eln
+*~
+#*#
+auto-save-list
+history
+recentf
+session.*
+.lsp-session-v1
+eln-cache/
+
+# node / typescript
+node_modules/
+dist/
+*.tsbuildinfo
+formula.*
+
+# exported OCI image tars (make image-export) — large, never commit
+texexptopng-typescript-*.tar
+
+# rendered example output (keep the folder, not the artifacts)
+output/*
+!output/.keep

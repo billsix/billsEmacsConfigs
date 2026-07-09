@@ -1,0 +1,6 @@
+#!/bin/env bash
+# The CLI is a Ruby script installed to /usr/local/bin at image build, and
+# ruby-lsp is installed (on PATH) — so `texExpToPng` works and the LSP runs off
+# the bat. No build step (the script *is* the program).
+cd /root/texExpToPng
+exec bash

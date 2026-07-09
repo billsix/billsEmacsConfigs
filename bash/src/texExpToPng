@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
+# Bash port of the C texExpToPng CLI.
+set -euo pipefail
+
+expression=""
+file=""
+size=""
+output=""
+bg=""
+fg=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -e | --exp) expression="$2"; shift 2 ;;
+        -f | --file) file="$2"; shift 2 ;;
+        -s | --size) size="$2"; shift 2 ;;
+        -o | --output) output="$2"; shift 2 ;;
+        -b | --bg) bg="$2"; shift 2 ;;
+        -g | --fg) fg="$2"; shift 2 ;;
+        *) echo "unknown option: $1" >&2; exit 1 ;;
+    esac
+done
+
+if [[ -z "$expression" && -z "$file" ]]; then
+    echo "one of --exp/-e or --file/-f is required" >&2
+    exit 1
+fi
+if [[ -z "$size" || -z "$output" ]]; then
+    echo "--size and --output are required" >&2
+    exit 1
+fi
+if [[ -n "$file" ]]; then
+    expression="$(cat "$file")"
+fi
+
+cat > formula.tex <<EOF
+\documentclass{standalone}
+\usepackage{amsmath}
+\begin{document}
+$expression
+\end{document}
+EOF
+
+if ! latex formula.tex; then
+    echo "latex command failed" >&2
+    exit 1
+fi
+
+dvipng_args=(-D "$size" -T tight)
+[[ -n "$bg" ]] && dvipng_args+=(-bg "$bg")
+[[ -n "$fg" ]] && dvipng_args+=(-fg "$fg")
+dvipng_args+=(-o "$output" formula.dvi)
+
+if ! dvipng "${dvipng_args[@]}"; then
+    echo "dvipng command failed" >&2
+    exit 1
+fi
+
+echo "PNG successfully created at $output"

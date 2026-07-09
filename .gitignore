@@ -1,0 +1,21 @@
+# Emacs
+*.elc
+*.eln
+*~
+#*#
+auto-save-list
+history
+recentf
+session.*
+.lsp-session-v1
+eln-cache/
+
+# Meson / build output
+builddir/
+
+# exported OCI image tars (make image-export) — large, never commit
+*.tar
+
+# rendered example output (keep the folder, not the artifacts) — any language folder
+**/output/*
+!**/output/.keep

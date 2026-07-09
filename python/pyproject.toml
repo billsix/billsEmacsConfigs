@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texexptopng"
+version = "0.1.0"
+description = "Render a LaTeX/TeX math expression to a PNG (Python port of texExpToPng)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["click>=8.1"]
+
+[project.scripts]
+texExpToPng = "texexptopng.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 80
+src = ["src"]

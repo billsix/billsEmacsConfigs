@@ -1,0 +1,22 @@
+# emacs
+*.elc
+*.eln
+*~
+#*#
+auto-save-list
+history
+recentf
+session.*
+.lsp-session-v1
+eln-cache/
+
+# java / maven
+target/
+formula.*
+
+# exported OCI image tars (make image-export) — large, never commit
+texexptopng-java-*.tar
+
+# rendered example output (keep the folder, not the artifacts)
+output/*
+!output/.keep

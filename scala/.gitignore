@@ -1,0 +1,25 @@
+# emacs
+*.elc
+*.eln
+*~
+#*#
+auto-save-list
+history
+recentf
+session.*
+.lsp-session-v1
+eln-cache/
+
+# scala / scala-cli / metals
+.scala-build/
+.bloop/
+.metals/
+*.jar
+formula.*
+
+# exported OCI image tars (make image-export) — large, never commit
+texexptopng-scala-*.tar
+
+# rendered example output (keep the folder, not the artifacts)
+output/*
+!output/.keep

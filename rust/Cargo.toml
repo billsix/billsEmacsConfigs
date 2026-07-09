@@ -1,0 +1,12 @@
+[package]
+name = "texexptopng"
+version = "0.1.0"
+edition = "2021"
+description = "Render a LaTeX/TeX math expression to a PNG (Rust port of texExpToPng)."
+
+[[bin]]
+name = "texExpToPng"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }

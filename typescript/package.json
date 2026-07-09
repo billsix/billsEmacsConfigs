@@ -1,0 +1,21 @@
+{
+  "name": "texexptopng",
+  "version": "0.1.0",
+  "description": "Render a LaTeX/TeX math expression to a PNG (TypeScript port of texExpToPng).",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "texExpToPng": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "prettier": "^3.3.0"
+  }
+}
