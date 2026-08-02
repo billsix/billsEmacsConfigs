@@ -1,6 +1,8 @@
 # Java port: can the CLI use a lambda instead of `implements Callable`?
 
 **Status:** proposed — needs go-ahead
+**Priority:** 6
+**Difficulty:** 3
 **Created:** 2026-07-09
 
 ## Question (Bill)

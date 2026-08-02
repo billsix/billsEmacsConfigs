@@ -8,6 +8,8 @@ Ksh, Nushell (first batch) + Ruby, Zig, Racket, OCaml (second batch). Each stage
 Phase 2 polish — the REQUIRED emacs-package decoupling from `make image` (decision
 #4) before Bill vendors+commits packages; interactive Emacs LSP not exercised
 (no TTY); optional top-level README/conformance pass.
+**Priority:** 3
+**Difficulty:** 9
 **Created:** 2026-07-09
 
 ## Goal
