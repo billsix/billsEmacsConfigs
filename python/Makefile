@@ -55,15 +55,29 @@ image: ## Build podman image (installs toolchain + pyright, then pip-installs th
 	                 $(TMUX_MOUNT) \
                          .
 
-.PHONY: shell
-shell: format ## Get Shell into a ephermeral container made from the image
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+# --- shell / shell-exec share ONE container invocation, defined here so the
+# two targets can never drift. Scoped to this pair ONLY. See runClaudeInContainer
+# tasks/add-shell-exec-target.md. Selective mount (SOURCE_FILES_TO_MOUNT at
+# REPO_MOUNT) -> CMD='...' always works; SCRIPT=path only for a mounted path.
+SHELL_RUN_FLAGS = \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
-                $(ELPA_MOUNT) \
-                $(TMUX_MOUNT) \
-		$(CONTAINER_NAME) \
-		/usr/local/bin/shell.sh
+		$(ELPA_MOUNT) \
+		$(TMUX_MOUNT)
+
+# In-container mount root (shell.sh cd's here; SOURCE_FILES_TO_MOUNT under it).
+REPO_MOUNT = /root/texExpToPng
+
+SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'
+
+.PHONY: shell
+shell: format ## Get Shell into a ephermeral container made from the image
+	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh
+
+.PHONY: shell-exec
+shell-exec: format ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<mounted path> | CMD="..."'; exit 2; }
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh $(SHELL_EXEC_ARGS)
 
 
 # Refresh the vendored Emacs packages. Forces USE_EMACS=1 and rebuilds the image

@@ -2,5 +2,6 @@
 # The image is built at `make image` time: scala-cli packaged the app jar and
 # Metals is installed (on PATH), so `texExpToPng` works and the LSP runs off the
 # bat. Rebuild after editing source: scala-cli package src/texExpToPng.scala.
+set -e
 cd /root/texExpToPng
-exec bash
+exec bash "$@"

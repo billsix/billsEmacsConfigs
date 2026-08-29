@@ -76,11 +76,10 @@ fn main() {
         }
     };
 
-    fs::write("formula.tex", TEMPLATE.replace("%EXPR%", &expression))
-        .unwrap_or_else(|e| {
-            eprintln!("Failed to write formula.tex: {e}");
-            exit(1);
-        });
+    fs::write("formula.tex", TEMPLATE.replace("%EXPR%", &expression)).unwrap_or_else(|e| {
+        eprintln!("Failed to write formula.tex: {e}");
+        exit(1);
+    });
 
     run(Command::new("latex").arg("formula.tex"));
 
