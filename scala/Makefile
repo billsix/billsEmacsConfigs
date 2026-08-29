@@ -7,11 +7,14 @@ USE_EMACS=1
 CONTAINER_CMD = podman
 CONTAINER_NAME = texexptopng-scala
 
-# Extra flags appended to every `podman run` (not `build`). Empty on a normal
-# host; set to --cgroups=disabled to run nested inside a rootless podman sandbox
-# (the sandbox's /sys/fs/cgroup is read-only). Harmless when empty.
-#   make example PODMAN_RUN_FLAGS=--cgroups=disabled
-PODMAN_RUN_FLAGS ?=
+# Extra flags for every container `run`. Auto-set when running nested inside a
+# runClaudeInContainer/runCrushInContainer sandbox (which exports NESTED_PODMAN=1,
+# making --cgroups=disabled apply so podman-in-podman works); empty — and
+# byte-identical behavior — on a normal host. Overridable:
+#   make shell PODMAN_RUN_FLAGS='--cgroups=disabled --network=host'
+# On `run` lines only, never `build` (podman build rejects --cgroups). Convention:
+# runClaudeInContainer tasks/reference/nested-podman-design.md.
+PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),--cgroups=disabled)
 
 TMUX_FILE := $(HOME)/.tmux.conf
 TMUX_REAL_PATH := $(shell readlink -f $(TMUX_FILE))
@@ -73,7 +76,9 @@ shell: format ## Get Shell into a ephermeral container made from the image
 	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh
 
 .PHONY: shell-exec
-shell-exec: format ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+# shell-exec depends on image (NOT format) so a batch run does not reformat the
+# source as a side effect -- a runner must not mutate the tree.
+shell-exec: image ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<mounted path> | CMD="..."'; exit 2; }
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh $(SHELL_EXEC_ARGS)
 

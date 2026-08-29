@@ -36,8 +36,8 @@ language. `c/` is the reference template (derived from the top-level
   Dockerfile, `:Z`/`:z` mounts, `USE_EMACS` gating the vendored `.emacs.d/` mount.
 - Vendored `elpa/` is a config backup, regenerated via `make update-emacs-packages`
   (not hand-edited); `*.elc`/`*.eln` are stripped and the tree is `git add -f`'d.
-- Nested podman runs need `--cgroups=disabled` (see the nested-container rules in
-  `~/.claude/CLAUDE.md`).
+- Nested podman runs auto-apply `--cgroups=disabled` via each Makefile's
+  `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see `~/.claude/CLAUDE.md`).
 
 ## Tasks
 

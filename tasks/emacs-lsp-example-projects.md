@@ -297,7 +297,8 @@ formatter. Every image also carries TeX Live (`latex` + `dvipng`).
 - [ ] Top-level README documenting each subfolder + how to launch it.
 - [ ] Conformance pass against Bill's container template (`~/.claude/CLAUDE.md`):
       make targets, build-arg defaults, `:Z`/`:z` mounts, `image-export`/`import`.
-- [ ] Confirm each image runs **nested** (`--cgroups=disabled`) per the sandbox
+- [ ] Confirm each image runs **nested** (`--cgroups=disabled` auto-applies via
+      `PODMAN_RUN_FLAGS`) per the sandbox
       rules, since that's how Bill will exercise them here.
 
 ## Notes
