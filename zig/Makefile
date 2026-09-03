@@ -4,7 +4,7 @@
 # need the features
 USE_EMACS=1
 
-CONTAINER_CMD = podman
+CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CONTAINER_NAME = texexptopng-zig
 
 # Extra flags for every container `run`. Auto-set when running nested inside a
