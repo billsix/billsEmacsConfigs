@@ -33,7 +33,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 
 # LSP server: racket-langserver (installed via raco pkg; run as
 # `racket -l racket-langserver`). Downloaded from the package catalog at build.
-RUN raco pkg install --auto --scope installation racket-langserver
+RUN --mount=type=cache,target=/root/.cache/racket \
+    raco pkg install --auto --scope installation racket-langserver
 
 # Build stage: `raco exe` compiles the script to a standalone launcher installed
 # on PATH. No third-party deps beyond the Racket standard library.

@@ -45,7 +45,8 @@ RUN cd /root/texExpToPng && \
 
 # LSP server: ocaml-lsp-server (ocamllsp) via opam against the system compiler.
 # Best-effort — the app above already works without it.
-RUN opam init --disable-sandboxing --bare -y && \
+RUN --mount=type=cache,target=/root/.opam/download-cache \
+    opam init --disable-sandboxing --bare -y && \
     opam switch create default ocaml-system -y && \
     eval "$(opam env)" && \
     opam install -y ocaml-lsp-server \

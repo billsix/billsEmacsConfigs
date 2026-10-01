@@ -49,7 +49,8 @@ ENV PATH="/opt/gradle-9.6.1/bin:/opt/server/bin:${PATH}"
 COPY build.gradle.kts /root/texExpToPng/build.gradle.kts
 COPY settings.gradle.kts /root/texExpToPng/settings.gradle.kts
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.gradle/caches \
+    cd /root/texExpToPng && \
     gradle --no-daemon installDist && \
     printf '#!/usr/bin/env bash\nexec /root/texExpToPng/build/install/texexptopng/bin/texexptopng "$@"\n' > /usr/local/bin/texExpToPng && \
     chmod +x /usr/local/bin/texExpToPng

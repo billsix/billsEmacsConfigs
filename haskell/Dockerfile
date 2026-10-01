@@ -47,7 +47,8 @@ ENV PATH="/opt/hls:${PATH}"
 # deps from Hackage into the image). All downloads happen here.
 COPY texexptopng.cabal /root/texExpToPng/texexptopng.cabal
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.cabal \
+    cd /root/texExpToPng && \
     cabal update && \
     cabal install exe:texExpToPng --installdir=/usr/local/bin --install-method=copy --overwrite-policy=always
 

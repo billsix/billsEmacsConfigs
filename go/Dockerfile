@@ -32,14 +32,18 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
 # LSP server: install gopls at image-build time (downloaded + built here).
-RUN GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@latest
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    --mount=type=cache,target=/root/go/pkg/mod \
+    GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@latest
 
 # Build stage: download deps (pflag) + build the binary — all package downloads
 # happen here, at image-build time, into the image's module cache so gopls works
 # offline in the shell. Manifest COPY'd before source for layer caching.
 COPY go.mod /root/texExpToPng/go.mod
 COPY main.go /root/texExpToPng/main.go
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    --mount=type=cache,target=/root/go/pkg/mod \
+    cd /root/texExpToPng && \
     go mod tidy && \
     go build -o /usr/local/bin/texExpToPng .
 

@@ -41,7 +41,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 # works offline in the shell. Manifest is COPY'd before src for layer caching.
 COPY Cargo.toml /root/texExpToPng/Cargo.toml
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.cargo/registry \
+    cd /root/texExpToPng && \
     cargo build --release && \
     install -Dm755 target/release/texExpToPng /usr/local/bin/texExpToPng
 

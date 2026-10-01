@@ -33,7 +33,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
 # LSP server: typescript-language-server (+ typescript) installed globally.
-RUN npm config set prefix /usr/local && \
+RUN --mount=type=cache,target=/root/.npm \
+    npm config set prefix /usr/local && \
     npm install -g typescript typescript-language-server
 
 # Build stage: install deps (commander, typescript, prettier) + tsc-compile — all
@@ -42,7 +43,8 @@ RUN npm config set prefix /usr/local && \
 COPY package.json /root/texExpToPng/package.json
 COPY tsconfig.json /root/texExpToPng/tsconfig.json
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.npm \
+    cd /root/texExpToPng && \
     npm install && \
     npm run build && \
     printf '#!/usr/bin/env bash\nexec node /root/texExpToPng/dist/main.js "$@"\n' > /usr/local/bin/texExpToPng && \

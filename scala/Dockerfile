@@ -33,7 +33,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
 # Toolchain + LSP (static builds): scala-cli, coursier, and Metals (via cs).
-RUN curl -fL https://github.com/VirtusLab/scala-cli/releases/download/v1.15.0/scala-cli-x86_64-pc-linux-static.gz \
+RUN --mount=type=cache,target=/root/.cache/coursier \
+    curl -fL https://github.com/VirtusLab/scala-cli/releases/download/v1.15.0/scala-cli-x86_64-pc-linux-static.gz \
       | gzip -d > /usr/local/bin/scala-cli && chmod +x /usr/local/bin/scala-cli && \
     curl -fL https://github.com/coursier/coursier/releases/download/v2.1.24/cs-x86_64-pc-linux-static.gz \
       | gzip -d > /usr/local/bin/cs && chmod +x /usr/local/bin/cs && \
@@ -43,7 +44,8 @@ RUN curl -fL https://github.com/VirtusLab/scala-cli/releases/download/v1.15.0/sc
 # Maven Central into the image). A wrapper puts `texExpToPng` on PATH; it runs on
 # Fedora's stock JVM.
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.cache/coursier \
+    cd /root/texExpToPng && \
     scala-cli --power package src/texExpToPng.scala --assembly --jvm system --main-class main -o texExpToPng.jar --force && \
     printf '#!/usr/bin/env bash\nexec java -jar /root/texExpToPng/texExpToPng.jar "$@"\n' > /usr/local/bin/texExpToPng && \
     chmod +x /usr/local/bin/texExpToPng

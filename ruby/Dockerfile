@@ -37,7 +37,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
 # LSP server: ruby-lsp installed as a gem (executable → /usr/local/bin).
-RUN gem install --bindir /usr/local/bin ruby-lsp
+RUN --mount=type=cache,target=/root/.gem \
+    gem install --bindir /usr/local/bin ruby-lsp
 
 # "Build" stage: the CLI is a Ruby script, so just install it on PATH. No
 # compile, no third-party gems to download for the app itself.

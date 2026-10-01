@@ -10,6 +10,7 @@ COPY entrypoint/entrypoint.sh /
 
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
+     --mount=type=cache,target=/root/.npm \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
      echo "keepcache=True" >> /etc/dnf/dnf.conf && \
      dnf upgrade -y && \
@@ -44,7 +45,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 COPY pyproject.toml /root/texExpToPng/pyproject.toml
 COPY pyrightconfig.json /root/texExpToPng/pyrightconfig.json
 COPY src /root/texExpToPng/src
-RUN python3 -m venv /venv && \
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python3 -m venv /venv && \
     /venv/bin/pip install --upgrade pip && \
     /venv/bin/pip install ruff -e /root/texExpToPng && \
     echo "source /venv/bin/activate" >> ~/.bashrc

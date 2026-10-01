@@ -55,7 +55,8 @@ ENV PATH="/opt/swift/usr/bin:${PATH}"
 # → release binary, installed to /usr/local/bin. All downloads happen here.
 COPY Package.swift /root/texExpToPng/Package.swift
 COPY Sources /root/texExpToPng/Sources
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.cache/org.swift.swiftpm \
+    cd /root/texExpToPng && \
     swift build -c release && \
     install -Dm755 .build/release/texExpToPng /usr/local/bin/texExpToPng
 

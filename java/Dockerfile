@@ -42,7 +42,8 @@ RUN mkdir -p /opt/jdtls && \
 # ~/.m2) → shaded runnable jar. A wrapper puts `texExpToPng` on PATH.
 COPY pom.xml /root/texExpToPng/pom.xml
 COPY src /root/texExpToPng/src
-RUN cd /root/texExpToPng && \
+RUN --mount=type=cache,target=/root/.m2 \
+    cd /root/texExpToPng && \
     mvn -q -B package && \
     printf '#!/usr/bin/env bash\nexec java -jar /root/texExpToPng/target/texexptopng.jar "$@"\n' > /usr/local/bin/texExpToPng && \
     chmod +x /usr/local/bin/texExpToPng
