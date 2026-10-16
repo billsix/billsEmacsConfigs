@@ -38,7 +38,7 @@ So each **image** needs TeX Live (`latex` + `dvipng`) **and** the language
 toolchain **and** that language's LSP server + emacs. Each subfolder should:
 
 - follow Bill's Fedora-44 + Podman container template (see the conformance
-  reference in `~/.claude/CLAUDE.md`),
+  reference in `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`),
 - install TeX Live + the language toolchain + its LSP server in the image,
 - ship a vendored `.emacs.d/` wired to **only** that language's LSP client,
 - expose the familiar make targets (`help`, `image`, `shell`, `format`,
@@ -295,7 +295,7 @@ formatter. Every image also carries TeX Live (`latex` + `dvipng`).
       the mounted host `elpa/`) is the sole vendoring target; `make shell` uses
       the committed `elpa/`. Do this once Bill is ready to vendor+commit packages.
 - [ ] Top-level README documenting each subfolder + how to launch it.
-- [ ] Conformance pass against Bill's container template (`~/.claude/CLAUDE.md`):
+- [ ] Conformance pass against Bill's container template (`github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`):
       make targets, build-arg defaults, `:Z`/`:z` mounts, `image-export`/`import`.
 - [ ] Confirm each image runs **nested** (`--cgroups=disabled` auto-applies via
       `PODMAN_RUN_FLAGS`) per the sandbox

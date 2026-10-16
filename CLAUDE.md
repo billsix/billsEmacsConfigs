@@ -31,13 +31,13 @@ language. `c/` is the reference template (derived from the top-level
 
 ## Conventions
 
-- Follow Bill's container-per-project template (see `~/.claude/CLAUDE.md`): dnf
+- Follow Bill's container-per-project template (see `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`): dnf
   cache idiom, build-arg feature flags default `1` in Makefile / `0` in
   Dockerfile, `:Z`/`:z` mounts, `USE_EMACS` gating the vendored `.emacs.d/` mount.
 - Vendored `elpa/` is a config backup, regenerated via `make update-emacs-packages`
   (not hand-edited); `*.elc`/`*.eln` are stripped and the tree is `git add -f`'d.
 - Nested podman runs auto-apply `--cgroups=disabled` via each Makefile's
-  `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see `~/.claude/CLAUDE.md`).
+  `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`).
 
 ## Tasks
 
