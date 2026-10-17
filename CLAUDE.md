@@ -36,6 +36,10 @@ language. `c/` is the reference template (derived from the top-level
   Dockerfile, `:Z`/`:z` mounts, `USE_EMACS` gating the vendored `.emacs.d/` mount.
 - Vendored `elpa/` is a config backup, regenerated via `make update-emacs-packages`
   (not hand-edited); `*.elc`/`*.eln` are stripped and the tree is `git add -f`'d.
+- **`./update-all-emacs-packages.sh`** (repo root) refreshes every language folder in one pass:
+  `make image && make update-emacs-packages` in each dir that has a Makefile (skips `tasks/`), running
+  all of them and exiting non-zero if any failed. Needs network. Review + commit the staged `elpa/`
+  trees it leaves per folder.
 - Nested podman runs auto-apply `--cgroups=disabled` via each Makefile's
   `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`).
 
