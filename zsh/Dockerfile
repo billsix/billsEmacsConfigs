@@ -1,4 +1,4 @@
-FROM registry.fedoraproject.org/fedora:44
+FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
@@ -22,7 +22,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     dnf install -y zsh \
                    nodejs \
                    npm \
-                   shfmt \
                    git \
                    texlive \
                    texlive-anyfontsize \
@@ -33,6 +32,16 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                    which && \
     printf '%s\n' 'exit() {' '    echo "Formatting on shell exit"' '    format.sh' '    builtin exit "$@"' '}' >> ~/.bashrc && \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
+
+# shfmt (shell formatter) is no longer packaged in Fedora 45, so install the
+# upstream release binary -- a single statically-linked Go binary (mvdan/sh).
+# Pinned by version; bump SHFMT_VERSION to update. format.sh already no-ops
+# when shfmt is absent, but these shell-config images are meant to have it.
+ARG SHFMT_VERSION=v3.14.1
+RUN curl -sSL -o /usr/local/bin/shfmt \
+      "https://github.com/mvdan/sh/releases/download/${SHFMT_VERSION}/shfmt_${SHFMT_VERSION}_linux_amd64" && \
+    chmod +x /usr/local/bin/shfmt && \
+    shfmt --version
 
 # LSP server: bash-language-server installed globally at image build.
 RUN --mount=type=cache,target=/root/.npm \
