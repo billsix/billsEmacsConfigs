@@ -1,4 +1,4 @@
-FROM registry.fedoraproject.org/fedora:44
+FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
@@ -20,6 +20,7 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
        echo "alias ls='ls --color=auto'" >> ~/.bashrc ;\
      fi ; \
     dnf install -y racket \
+                   openssl-devel \
                    git \
                    texlive \
                    texlive-anyfontsize \

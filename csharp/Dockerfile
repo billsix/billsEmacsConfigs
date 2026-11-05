@@ -1,4 +1,4 @@
-FROM registry.fedoraproject.org/fedora:44
+FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
@@ -23,7 +23,7 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
        emacs --batch --load /root/.emacs.d/install-melpa-packages.el && \
        echo "alias ls='ls --color=auto'" >> ~/.bashrc ;\
      fi ; \
-    dnf install -y dotnet-sdk-8.0 \
+    dnf install -y dotnet-sdk-10.0 \
                    git \
                    texlive \
                    texlive-anyfontsize \
