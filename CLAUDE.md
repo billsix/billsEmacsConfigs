@@ -8,7 +8,7 @@ working in the repo.
 
 Each folder reimplements the **texExpToPng** CLI (LaTeX/TeX math expression →
 PNG via `latex` + `dvipng`) idiomatically in that language, wrapped in Bill's
-Fedora-44 + Podman container template with a vendored Emacs LSP config for that
+Fedora-45 + Podman container template with a vendored Emacs LSP config for that
 language. `c/` is the reference template (derived from the top-level
 `texExpToPng` repo); other folders are clones of `c/` adapted per language.
 
