@@ -2,7 +2,6 @@ FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
-COPY entrypoint/dotfiles/.emacs.d/install-melpa-packages.el /root/.emacs.d/install-melpa-packages.el
 COPY .clang-format /root
 COPY entrypoint/buildDebug.sh /usr/local/bin
 COPY entrypoint/format.sh /usr/local/bin
@@ -19,7 +18,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      if [ "$USE_EMACS" = "1" ]; then \
        dnf install -y \
                    emacs && \
-       emacs --batch --load /root/.emacs.d/install-melpa-packages.el && \
        echo "alias ls='ls --color=auto'" >> ~/.bashrc ;\
      fi ; \
     dnf install -y clang \
