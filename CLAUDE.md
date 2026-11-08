@@ -36,6 +36,8 @@ language. `c/` is the reference template (derived from the top-level
   Dockerfile, `:Z`/`:z` mounts, `USE_EMACS` gating the vendored `.emacs.d/` mount.
 - Vendored `elpa/` is a config backup, regenerated via `make update-emacs-packages`
   (not hand-edited); `*.elc`/`*.eln` are stripped and the tree is `git add -f`'d.
+  No `Dockerfile` installs or compiles Emacs packages (`USE_EMACS` installs only the
+  binary); each `init.el` byte-compiles the mounted `elpa/` on Emacs's first start.
 - **`./update-all-emacs-packages.sh`** (repo root) refreshes every language folder in one pass:
   `make image && make update-emacs-packages` in each dir that has a Makefile (skips `tasks/`), running
   all of them and exiting non-zero if any failed. Needs network. Review + commit the staged `elpa/`
