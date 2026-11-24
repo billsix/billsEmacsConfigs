@@ -21,25 +21,25 @@
 
 ;;; Generated autoloads from racket-bug-report.el
 
-(autoload 'racket-bug-report "racket-bug-report" "\
-Fill a buffer with details for a Racket Mode bug report." t)
+(autoload 'racket-bug-report "racket-bug-report"
+"Fill a buffer with details for a Racket Mode bug report." t)
 (register-definition-prefixes "racket-bug-report" '("racket--bug-report-customs"))
 
 
 ;;; Generated autoloads from racket-cmd.el
 
-(defvar racket-start-back-end-hook nil "\
-Hook run after `racket-start-back-end' finishes successfully.")
-(defvar racket-stop-back-end-hook nil "\
-Hook run before `racket-stop-back-end'.")
-(autoload 'racket-start-back-end "racket-cmd" "\
-Start a back end process used by Racket Mode.
+(defvar racket-start-back-end-hook nil
+"Hook run after `racket-start-back-end' finishes successfully.")
+(defvar racket-stop-back-end-hook nil
+"Hook run before `racket-stop-back-end'.")
+(autoload 'racket-start-back-end "racket-cmd"
+"Start a back end process used by Racket Mode.
 
 If a process is already started, this command will stop and restart it.
 
 When successful runs the hook `racket-start-back-end-hook'." t)
-(autoload 'racket-stop-back-end "racket-cmd" "\
-Stop a back end process used by Racket Mode.
+(autoload 'racket-stop-back-end "racket-cmd"
+"Stop a back end process used by Racket Mode.
 
 Before doing anything runs the hook `racket-stop-back-end-hook'." t)
 (register-definition-prefixes "racket-cmd" '("racket--"))
@@ -67,8 +67,8 @@ Before doing anything runs the hook `racket-stop-back-end-hook'." t)
 
 ;;; Generated autoloads from racket-debug.el
 
-(autoload 'racket--debug-on-break "racket-debug" "\
-
+(autoload 'racket--debug-on-break "racket-debug"
+"
 
 (fn INFO)")
 (register-definition-prefixes "racket-debug" '("racket-"))
@@ -96,8 +96,8 @@ Before doing anything runs the hook `racket-stop-back-end-hook'." t)
 
 ;;; Generated autoloads from racket-hash-lang.el
 
-(autoload 'racket-hash-lang-mode "racket-hash-lang" "\
-An \"experimental\" major mode to edit any Racket #lang.
+(autoload 'racket-hash-lang-mode "racket-hash-lang"
+"An \"experimental\" major mode to edit any Racket #lang.
 
 This major mode uses color-lexer, indent, and navigation supplied
 by each #lang -- which means Racket Mode's back end process needs
@@ -119,7 +119,10 @@ A discussion of the information provided by a Racket language:
 
 \\{racket-hash-lang-mode-map}
 
-(fn)" t)
+
+In addition to any hooks its parent mode `prog-mode' might have run,
+this mode runs the hook `racket-hash-lang-mode-hook', as the final or
+penultimate step during initialization." t)
 (register-definition-prefixes "racket-hash-lang" '("racket-"))
 
 
@@ -155,8 +158,8 @@ A discussion of the information provided by a Racket language:
 
 ;;; Generated autoloads from racket-mode.el
 
-(autoload 'racket-mode "racket-mode" "\
-The \"classic\" major mode to edit an s-expression Racket #lang.
+(autoload 'racket-mode "racket-mode"
+"The \"classic\" major mode to edit an s-expression Racket #lang.
 
 This major mode is implemented entirely in Emacs and does /not/
 need Racket Mode's back end racket process to be running.
@@ -169,14 +172,16 @@ See also `racket-hash-lang-mode'.
 
 \\{racket-mode-map}
 
-(fn)" t)
+In addition to any hooks its parent mode `prog-mode' might have run,
+this mode runs the hook `racket-mode-hook', as the final or
+penultimate step during initialization." t)
 (add-to-list 'auto-mode-alist '("\\.rkt\\'" . racket-mode))
 (add-to-list 'auto-mode-alist '("\\.rktd\\'" . racket-mode))
 (add-to-list 'auto-mode-alist '("\\.rktl\\'" . racket-mode))
 (modify-coding-system-alist 'file "\\.rkt[dl]?\\'" 'utf-8)
 (add-to-list 'interpreter-mode-alist '("racket" . racket-mode))
-(autoload 'racket-mode-start-faster "racket-mode" "\
-Compile Racket Mode's .rkt files for faster startup.
+(autoload 'racket-mode-start-faster "racket-mode"
+"Compile Racket Mode's .rkt files for faster startup.
 
 Racket Mode is implemented as an Emacs Lisp \"front end\" that
 talks to a Racket process \"back end\". Because Racket Mode is
@@ -209,10 +214,10 @@ To revert to compiling on startup, use
 
 ;;; Generated autoloads from racket-package.el
 
-(autoload 'list-racket-packages "racket-package" "\
-Open a `racket-package-mode' buffer for the active back end." t)
-(autoload 'describe-racket-package "racket-package" "\
-Describe details of a Racket package.
+(autoload 'list-racket-packages "racket-package"
+"Open a `racket-package-mode' buffer for the active back end." t)
+(autoload 'describe-racket-package "racket-package"
+"Describe details of a Racket package.
 
 Depending on the package status, buttons let you install, update,
 and/or remove the package and its dependencies. These convenience
@@ -262,8 +267,8 @@ will be shown, assuming you have run the command
 
 ;;; Generated autoloads from racket-repl.el
 
-(autoload 'racket-repl "racket-repl" "\
-Show a Racket REPL buffer in some window.
+(autoload 'racket-repl "racket-repl"
+"Show a Racket REPL buffer in some window.
 
 The intended use of Racket Mode's REPL is that you `find-file'
 some specific file, then run it using a command like `racket-run'
@@ -279,8 +284,8 @@ racket/base\". You may edit the file to use a different lang,
 require other modules, or whatever.
 
 (fn &optional NOSELECT)" t)
-(autoload 'racket-run "racket-repl" "\
-Save the buffer in REPL and run your program.
+(autoload 'racket-run "racket-repl"
+"Save the buffer in REPL and run your program.
 
 As well as evaluating the outermost, file module, automatically
 runs the submodules specified by the customization variable
@@ -330,8 +335,8 @@ click. Or, use the standard `next-error' and `previous-error'
 commands from either the edit or REPL buffer.
 
 (fn &optional PREFIX)" t)
-(autoload 'racket-run-module-at-point "racket-repl" "\
-Save the buffer and run the module at point.
+(autoload 'racket-run-module-at-point "racket-repl"
+"Save the buffer and run the module at point.
 
 Like `racket-run' but runs the innermost module around point,
 which is determined textually by looking for \"module\",
@@ -344,20 +349,20 @@ simply the outermost, file module.
 
 ;;; Generated autoloads from racket-repl-buffer-name.el
 
-(autoload 'racket-call-racket-repl-buffer-name-function "racket-repl-buffer-name" "\
-Unless it already has a value, set the buffer-local value of
+(autoload 'racket-call-racket-repl-buffer-name-function "racket-repl-buffer-name"
+"Unless it already has a value, set the buffer-local value of
 the variable `racket-repl-buffer-name' according to the user's
 customization.")
-(autoload 'racket-repl-buffer-name-shared "racket-repl-buffer-name" "\
-Share one `racket-repl-mode' buffer per back end.
+(autoload 'racket-repl-buffer-name-shared "racket-repl-buffer-name"
+"Share one `racket-repl-mode' buffer per back end.
 
 A value for the variable `racket-repl-buffer-name-function'." t)
-(autoload 'racket-repl-buffer-name-unique "racket-repl-buffer-name" "\
-Each `racket-mode' edit buffer gets its own `racket-repl-mode' buffer.
+(autoload 'racket-repl-buffer-name-unique "racket-repl-buffer-name"
+"Each `racket-mode' edit buffer gets its own `racket-repl-mode' buffer.
 
 A value for the variable `racket-repl-buffer-name-function'." t)
-(autoload 'racket-repl-buffer-name-project "racket-repl-buffer-name" "\
-Share one `racket-repl-mode' buffer per back end and per project.
+(autoload 'racket-repl-buffer-name-project "racket-repl-buffer-name"
+"Share one `racket-repl-mode' buffer per back end and per project.
 
 A value for the variable `racket-repl-buffer-name-function'.
 
@@ -387,8 +392,8 @@ The \"project\" is determined by `racket-project-root'." t)
 
 ;;; Generated autoloads from racket-smart-open.el
 
-(autoload 'racket-smart-open-bracket-mode "racket-smart-open" "\
-Minor mode to let you always type `[`' to insert `(` or `[` automatically.
+(autoload 'racket-smart-open-bracket-mode "racket-smart-open"
+"Minor mode to let you always type `[`' to insert `(` or `[` automatically.
 
 Behaves like the \"Automatically adjust opening square brackets\"
 feature in Dr. Racket.
@@ -467,8 +472,8 @@ disabled.
 
 ;;; Generated autoloads from racket-xp.el
 
-(autoload 'racket-xp-mode "racket-xp" "\
-A minor mode that analyzes expanded code to explain and explore.
+(autoload 'racket-xp-mode "racket-xp"
+"A minor mode that analyzes expanded code to explain and explore.
 
 This minor mode is an optional enhancement to `racket-mode' edit
 buffers. Like any minor mode, you can turn it on or off for a
