@@ -11,8 +11,8 @@
 
 ;;; Generated autoloads from reformatter.el
 
-(autoload 'reformatter-define "reformatter" "\
-Define a reformatter command with NAME.
+(autoload 'reformatter-define "reformatter"
+"Define a reformatter command with NAME.
 
 When called, the reformatter will use PROGRAM and any ARGS to
 reformat the current buffer.  The contents of the buffer will be
@@ -121,7 +121,6 @@ INTERACTIVE-MODES
   `command-completion-default-include-p'.
 
 (fn NAME &key PROGRAM ARGS (MODE t) (STDIN t) (STDOUT t) INPUT-FILE LIGHTER KEYMAP GROUP (EXIT-CODE-SUCCESS-P \\='zerop) WORKING-DIRECTORY INTERACTIVE-MODES)" nil t)
-(function-put 'reformatter-define 'lisp-indent-function 'defun)
 (register-definition-prefixes "reformatter" '("reformatter-"))
 
 ;;; End of scraped data
