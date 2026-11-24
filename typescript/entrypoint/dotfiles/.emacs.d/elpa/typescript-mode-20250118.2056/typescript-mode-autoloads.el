@@ -12,14 +12,16 @@
 ;;; Generated autoloads from typescript-mode.el
 
 (put 'typescript-indent-level 'safe-local-variable #'integerp)
-(autoload 'typescript-mode "typescript-mode" "\
-Major mode for editing typescript.
+(autoload 'typescript-mode "typescript-mode"
+"Major mode for editing typescript.
 
 Key bindings:
 
 \\{typescript-mode-map}
 
-(fn)" t)
+In addition to any hooks its parent mode `prog-mode' might have run,
+this mode runs the hook `typescript-mode-hook', as the final or
+penultimate step during initialization." t)
 (eval-after-load 'folding '(when (fboundp 'folding-add-to-marks-list) (folding-add-to-marks-list 'typescript-mode "// {{{" "// }}}")))
 (add-to-list 'auto-mode-alist '("\\.tsx?\\'" . typescript-mode))
 (register-definition-prefixes "typescript-mode" '("typescript-"))
