@@ -11,10 +11,14 @@
 
 ;;; Generated autoloads from kotlin-mode.el
 
-(autoload 'kotlin-mode "kotlin-mode" "\
-Major mode for editing Kotlin.
+(autoload 'kotlin-mode "kotlin-mode"
+"Major mode for editing Kotlin.
 
-(fn)" t)
+In addition to any hooks its parent mode `prog-mode' might have run,
+this mode runs the hook `kotlin-mode-hook', as the final or
+penultimate step during initialization.
+
+\\{kotlin-mode-map}" t)
 (add-to-list 'auto-mode-alist '("\\.kts?\\'" . kotlin-mode) t)
 (register-definition-prefixes "kotlin-mode" '("kotlin-"))
 
