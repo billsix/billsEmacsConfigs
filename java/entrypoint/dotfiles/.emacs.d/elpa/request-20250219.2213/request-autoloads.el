@@ -11,8 +11,8 @@
 
 ;;; Generated autoloads from request.el
 
-(autoload 'request-response-header "request" "\
-Fetch the values of RESPONSE header field named FIELD-NAME.
+(autoload 'request-response-header "request"
+"Fetch the values of RESPONSE header field named FIELD-NAME.
 
 It returns comma separated values when the header has multiple
 field with the same name, as :RFC:`2616` specifies.
@@ -25,16 +25,16 @@ Examples::
                            \"unknown-field\") ; => nil
 
 (fn RESPONSE FIELD-NAME)")
-(autoload 'request-response-headers "request" "\
-Return RESPONSE headers as an alist.
+(autoload 'request-response-headers "request"
+"Return RESPONSE headers as an alist.
 I would have chosen a function name that wasn't so suggestive that
 `headers` is a member of the `request-response` struct, but
 as there's already precedent with `request-response-header', I
 hew to consistency.
 
 (fn RESPONSE)")
-(autoload 'request "request" "\
-Main entry requesting URL with property list SETTINGS as follow.
+(autoload 'request "request"
+"Main entry requesting URL with property list SETTINGS as follow.
 
 ==================== ========================================================
 Keyword argument      Explanation
@@ -185,12 +185,12 @@ and requests.request_ (Python).
 
 (fn URL &rest SETTINGS &key (PARAMS nil) (DATA nil) (HEADERS nil) (ENCODING \\='utf-8) (ERROR nil) (SYNC nil) (RESPONSE (make-request-response)) &allow-other-keys)")
 (function-put 'request 'lisp-indent-function 'defun)
-(autoload 'request-untrampify-filename "request" "\
-Return FILE as the local file name.
+(autoload 'request-untrampify-filename "request"
+"Return FILE as the local file name.
 
 (fn FILE)")
-(autoload 'request-abort "request" "\
-Abort request for RESPONSE (the object returned by `request').
+(autoload 'request-abort "request"
+"Abort request for RESPONSE (the object returned by `request').
 Note that this function invoke ERROR and COMPLETE callbacks.
 Callbacks may not be called immediately but called later when
 associated process is exited.

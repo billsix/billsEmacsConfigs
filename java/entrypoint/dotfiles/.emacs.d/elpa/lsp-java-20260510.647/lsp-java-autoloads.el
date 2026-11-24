@@ -17,8 +17,8 @@
 
 ;;; Generated autoloads from lsp-java.el
 
-(autoload 'lsp-java-lens-mode "lsp-java" "\
-Toggle run/debug overlays.
+(autoload 'lsp-java-lens-mode "lsp-java"
+"Toggle run/debug overlays.
 
 This is a minor mode.  If called interactively, toggle the
 `Lsp-Java-Lens mode' mode.  If the prefix argument is positive, enable
@@ -35,8 +35,8 @@ The mode's hook is called both when the mode is enabled and when it is
 disabled.
 
 (fn &optional ARG)" t)
-(autoload 'lsp-java-load-vscode-workspace "lsp-java" "\
-Load a Java workspace from a VSCode workspace file.
+(autoload 'lsp-java-load-vscode-workspace "lsp-java"
+"Load a Java workspace from a VSCode workspace file.
 
 With prefix, delete the JDTLS workspace and cache dirs first.
 
@@ -54,8 +54,8 @@ to setup Java runtimes and debug templates if possible.
 
 ;;; Generated autoloads from lsp-java-boot.el
 
-(autoload 'lsp-java-boot-lens-mode "lsp-java-boot" "\
-Toggle code-lens overlays.
+(autoload 'lsp-java-boot-lens-mode "lsp-java-boot"
+"Toggle code-lens overlays.
 
 This is a minor mode.  If called interactively, toggle the
 `Lsp-Java-Boot-Lens mode' mode.  If the prefix argument is positive,
@@ -77,8 +77,8 @@ disabled.
 
 ;;; Generated autoloads from lsp-jt.el
 
-(autoload 'lsp-jt-lens-mode "lsp-jt" "\
-Toggle code-lens overlays.
+(autoload 'lsp-jt-lens-mode "lsp-jt"
+"Toggle code-lens overlays.
 
 This is a minor mode.  If called interactively, toggle the `Lsp-Jt-Lens
 mode' mode.  If the prefix argument is positive, enable the mode, and if
