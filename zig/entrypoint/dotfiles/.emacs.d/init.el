@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Zig via zls (installed to /usr/local/bin at image build, on PATH). lsp-mode's
 ;; zig client drives zls; zig-mode provides syntax + `zig fmt` on save.
 (use-package zig-mode

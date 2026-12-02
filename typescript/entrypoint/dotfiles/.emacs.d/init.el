@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; TypeScript via typescript-language-server (installed globally at image build,
 ;; on PATH). lsp-mode's ts-ls client uses the tsconfig.json / package.json dir as
 ;; the project root.

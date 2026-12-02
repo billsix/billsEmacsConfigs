@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 (setq lsp-auto-guess-root nil)
 
 (defun my-lsp-root (&rest _)

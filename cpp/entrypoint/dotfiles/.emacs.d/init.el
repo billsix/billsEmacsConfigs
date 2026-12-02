@@ -30,6 +30,11 @@
 
 (add-hook 'prog-mode-hook #'lsp-deferred)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; C/C++ via clangd
 (use-package lsp-mode
   :hook ((c-mode c++-mode) . lsp)

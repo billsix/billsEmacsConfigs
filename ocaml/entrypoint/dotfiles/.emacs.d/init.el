@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; OCaml via ocaml-lsp-server (ocamllsp; installed via opam at image build, on
 ;; PATH). tuareg provides syntax; lsp-mode's ocaml client drives ocamllsp.
 (use-package tuareg

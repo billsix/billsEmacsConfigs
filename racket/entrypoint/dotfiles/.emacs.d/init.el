@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Racket via racket-langserver (installed via `raco pkg` at image build; run as
 ;; `racket -l racket-langserver`). lsp-mode's racket client drives it.
 (use-package racket-mode

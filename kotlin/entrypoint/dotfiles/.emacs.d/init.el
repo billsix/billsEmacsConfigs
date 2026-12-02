@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Kotlin via kotlin-language-server (fwcd), installed under /opt and on PATH at
 ;; image build. lsp-mode uses the build.gradle.kts directory as the project root.
 (use-package kotlin-mode

@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Java via Eclipse JDT LS (jdtls), pre-installed at image build to /opt/jdtls
 ;; (so lsp-java does not download it at runtime). lsp-java uses the pom.xml
 ;; directory as the project root.

@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Haskell via haskell-language-server (on PATH at image build). lsp-haskell
 ;; drives the haskell-language-server-wrapper; the *.cabal dir is the project root.
 (use-package haskell-mode
