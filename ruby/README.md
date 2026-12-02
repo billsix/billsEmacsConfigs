@@ -1,11 +1,11 @@
 # texExpToPng — Ruby
 
-The **Ruby** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **Ruby** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**ruby-lsp**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**ruby-lsp**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -39,8 +39,8 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + ruby-lsp
 ```
 
-The image installs ruby-lsp (gem) at `make image` time and copies the script onto
-`PATH` — so `make example`/`make shell` do no runtime downloads.
+The image installs ruby-lsp (gem) at `make image` time and copies the script onto `PATH`
+— so `make example`/`make shell` do no runtime downloads.
 
 ## License
 

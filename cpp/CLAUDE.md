@@ -1,24 +1,25 @@
 # texExpToPng — C++
 
 The **C++** implementation of texExpToPng and one of the per-language folders in
-`billsEmacsConfigs` (see the repo root `CLAUDE.md`). A CLI that renders a LaTeX/TeX
-math expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`.
-Port of the C original.
+`billsEmacsConfigs` (see the repo root `CLAUDE.md`). A CLI that renders a LaTeX/TeX math
+expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. Port of the
+C original.
 
-**Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (clangd LSP).
-No dependency on the sibling language folders.
+**Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (clangd LSP). No
+dependency on the sibling language folders.
 
 ## Status
 
 - **Language:** C++17, Meson + Ninja.
 - **Deps:** none beyond the standard library (CLI args via POSIX `getopt_long`;
-  subprocesses via `fork`/`execvp`). Runtime shells out to **`latex`** and
-  **`dvipng`** (TeX Live).
+  subprocesses via `fork`/`execvp`). Runtime shells out to **`latex`** and **`dvipng`**
+  (TeX Live).
 - Source: `src/main.cpp`. Binary `texExpToPng`.
 
 ## How it works
 
 `src/main.cpp`:
+
 1. parse `--exp`/`--file`, `--size`, `--output`, `--bg`, `--fg` (getopt_long),
 2. write a `\documentclass{standalone}` + `amsmath` doc to `formula.tex`,
 3. `latex formula.tex` → `formula.dvi`,
@@ -36,12 +37,12 @@ A non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building happens in the Dockerfile:** after
-the toolchain (`clang`, `clang-tools-extra`, `meson`, TeX Live) it COPYs
-`meson.build` + `src/` and runs `buildDebug.sh` (meson setup + compile + install
-→ binary on PATH, `builddir` + `compile_commands.json` baked in). So `make
-example` runs the prebuilt binary, and `make shell` works off the bat.
+Fedora-44 + podman template. **All building happens in the Dockerfile:** after the
+toolchain (`clang`, `clang-tools-extra`, `meson`, TeX Live) it COPYs `meson.build` +
+`src/` and runs `buildDebug.sh` (meson setup + compile + install → binary on PATH,
+`builddir` + `compile_commands.json` baked in). So `make example` runs the prebuilt
+binary, and `make shell` works off the bat.
 
-Targets: `help` (default), `image`, `shell` (formats first), `format`
-(clang-format), `example`, `update-emacs-packages`, `image-export`/`image-import`.
-On shell exit, `format.sh` + `lint.sh` (clang-tidy) run via a `~/.bashrc` hook.
+Targets: `help` (default), `image`, `shell` (formats first), `format` (clang-format),
+`example`, `update-emacs-packages`, `image-export`/`image-import`. On shell exit,
+`format.sh` + `lint.sh` (clang-tidy) run via a `~/.bashrc` hook.
