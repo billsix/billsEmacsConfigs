@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Bash via bash-language-server (installed globally at image build, on PATH).
 ;; sh-mode is built in; lsp-mode's bash client drives bash-language-server.
 (add-hook 'sh-mode-hook #'lsp-deferred)

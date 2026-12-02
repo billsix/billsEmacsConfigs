@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Ruby via ruby-lsp (installed as a gem at image build, on PATH). ruby-mode is
 ;; built in; lsp-mode's ruby-lsp client drives it.
 (setq lsp-disabled-clients '(rubocop-ls semgrep-ls))

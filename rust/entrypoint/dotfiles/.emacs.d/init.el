@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Rust via rust-analyzer. rust-analyzer is installed via dnf (on PATH); lsp-mode
 ;; detects it and uses the Cargo.toml directory as the project root.
 (use-package rust-mode

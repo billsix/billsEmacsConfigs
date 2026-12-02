@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Go via gopls. gopls is installed to /usr/local/bin (on PATH) at image build;
 ;; lsp-mode detects it and uses the go.mod directory as the project root.
 (use-package go-mode

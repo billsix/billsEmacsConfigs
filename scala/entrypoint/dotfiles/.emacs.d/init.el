@@ -21,6 +21,11 @@
 
 (require 'lsp-mode)
 
+;; Show parameter names (and other inlay hints) at call sites.
+(setq lsp-inlay-hint-enable t)
+;; rust-analyzer: lsp-mode sends parameterHints false unless this is set.
+(setq lsp-rust-analyzer-display-parameter-hints t)
+
 ;; Scala via Metals (installed to /usr/local/bin at image build). lsp-metals
 ;; drives it; use the project directory as the root.
 (setq lsp-metals-server-command "metals")
