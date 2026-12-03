@@ -5,7 +5,8 @@ expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
 `latex`, and rasterizing with `dvipng`.
 
 Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
-(**pyright** via `lsp-pyright`). Nothing here depends on the other language folders.
+(**basedpyright** via `lsp-pyright`). Nothing here depends on the other language
+folders.
 
 ## Usage
 
@@ -32,17 +33,17 @@ python3 -m venv venv && . venv/bin/activate
 pip install -e .
 ```
 
-Or use the bundled Fedora podman container (TeX Live + pyright + Emacs included):
+Or use the bundled Fedora podman container (TeX Live + basedpyright + Emacs included):
 
 ```sh
-make image     # build the image (texexptopng-python) — installs deps + pyright
+make image     # build the image (texexptopng-python) — installs deps + basedpyright
 make example   # render a sample expression to ./output/
-make shell     # dev shell with Emacs + pyright LSP
+make shell     # dev shell with Emacs + basedpyright LSP
 ```
 
 All building and dependency downloads happen at `make image` time (in the Dockerfile):
-the venv is created and `click` + `ruff` are pip-installed, and `pyright` is installed
-via npm — so `make example`/`make shell` do no runtime downloads.
+the venv is created and `click` + `ruff` + `basedpyright` are pip-installed — so
+`make example`/`make shell` do no runtime downloads.
 
 ## License
 

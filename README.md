@@ -31,7 +31,7 @@ hello-world.
 | -- | -- | -- | -- |
 | [`c/`](c/) | C | clangd | glib · meson |
 | [`cpp/`](cpp/) | C++ | clangd | getopt · meson |
-| [`python/`](python/) | Python | pyright | click · pip/venv |
+| [`python/`](python/) | Python | basedpyright | click · pip/venv |
 | [`rust/`](rust/) | Rust | rust-analyzer | clap · cargo |
 | [`go/`](go/) | Go | gopls | pflag · go modules |
 | [`typescript/`](typescript/) | TypeScript | typescript-language-server | commander · npm/tsc |

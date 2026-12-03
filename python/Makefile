@@ -49,7 +49,7 @@ endif
 all: shell ## Build the image and get a shell in it
 
 .PHONY: image
-image: ## Build podman image (installs toolchain + pyright, then pip-installs the package + deps)
+image: ## Build podman image (installs toolchain, then pip-installs the package + deps + basedpyright)
 	# build the container
 	$(CONTAINER_CMD) build \
                          -t $(CONTAINER_NAME) \
