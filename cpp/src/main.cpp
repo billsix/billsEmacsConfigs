@@ -62,15 +62,29 @@ int main(int argc, char** argv) {
   };
 
   int c;
-  while ((c = getopt_long(argc, argv, "e:f:s:o:b:g:", longopts, nullptr)) != -1) {
+  while ((c = getopt_long(argc, argv, "e:f:s:o:b:g:", longopts, nullptr)) !=
+         -1) {
     switch (c) {
-      case 'e': expression = optarg; break;
-      case 'f': file = optarg; break;
-      case 's': size = std::atoi(optarg); break;
-      case 'o': output = optarg; break;
-      case 'b': bg = optarg; break;
-      case 'g': fg = optarg; break;
-      default: return 1;
+      case 'e':
+        expression = optarg;
+        break;
+      case 'f':
+        file = optarg;
+        break;
+      case 's':
+        size = std::atoi(optarg);
+        break;
+      case 'o':
+        output = optarg;
+        break;
+      case 'b':
+        bg = optarg;
+        break;
+      case 'g':
+        fg = optarg;
+        break;
+      default:
+        return 1;
     }
   }
 
@@ -95,8 +109,11 @@ int main(int argc, char** argv) {
 
   run({"latex", "formula.tex"});
 
-  std::vector<std::string> dvipng = {"dvipng", "-D", std::to_string(size),
-                                     "-T", "tight"};
+  std::vector<std::string> dvipng = {"dvipng",
+                                     "-D",
+                                     std::to_string(size),
+                                     "-T",
+                                     "tight"};
   if (!bg.empty()) {
     dvipng.push_back("-bg");
     dvipng.push_back(bg);
