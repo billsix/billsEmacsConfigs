@@ -107,7 +107,7 @@ Details to verify per project as it's built; captured here so the plan is concre
 | -- | -- | -- | -- | -- | -- |
 | **C** | clangd | `dnf: clang clang-tools-extra` | `c-mode` + lsp-mode | meson/ninja → `compile_commands.json` | clang-format |
 | **C++** | clangd | `dnf: clang clang-tools-extra` | `c++-mode` + lsp-mode | meson/cmake → `compile_commands.json` | clang-format |
-| **Python** | **pyright** | `dnf: python3 nodejs npm` + `npm i -g pyright` (or `pip install pyright`) | `python-mode` + `lsp-pyright` | interpreted — no build; run the script | ruff (or black) |
+| **Python** | **basedpyright** | `pip install basedpyright` into its own venv (brings its own Node; never npm, never the pip `pyright` launcher) | `python-mode` + `lsp-pyright` (`lsp-pyright-langserver-command "basedpyright"`) | interpreted — no build; run the script | ruff (or black) |
 | **Java** | Eclipse JDT LS (jdtls) | JDK (`dnf: java-latest-openjdk-devel`) + `lsp-java` downloads jdtls | `java-mode` + `lsp-java` | Maven or Gradle | google-java-format |
 | **Kotlin** | kotlin-language-server (fwcd) | JDK + fetch/build KLS release | `kotlin-mode` + lsp-mode | Gradle | ktlint / ktfmt |
 | **Rust** | rust-analyzer | rustup (`rust-analyzer` component) or `dnf: rust-analyzer` | `rust-mode`/`rustic` + lsp-mode | cargo (auto project model) | rustfmt |

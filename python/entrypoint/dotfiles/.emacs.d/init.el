@@ -33,9 +33,11 @@
 
 (advice-add 'lsp--calculate-root :override #'my-lsp-root)
 
-;; Python via pyright (lsp-pyright). pyright-langserver is installed globally
-;; (npm) in the image; the venv (see pyrightconfig.json) provides `click` etc.
+;; Python via basedpyright (lsp-pyright). basedpyright-langserver is pip-installed
+;; in the image's venv, which (see pyrightconfig.json) also provides `click` etc.
 (use-package lsp-pyright
+  :init
+  (setq lsp-pyright-langserver-command "basedpyright")
   :hook (python-mode . (lambda ()
                          (require 'lsp-pyright)
                          (lsp-deferred))))

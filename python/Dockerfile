@@ -9,7 +9,6 @@ COPY entrypoint/entrypoint.sh /
 
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
-     --mount=type=cache,target=/root/.npm \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
      echo "keepcache=True" >> /etc/dnf/dnf.conf && \
      dnf upgrade -y && \
@@ -21,8 +20,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     dnf install -y python3 \
                    python3-pip \
                    python3-devel \
-                   nodejs \
-                   npm \
                    git \
                    texlive \
                    texlive-anyfontsize \
@@ -31,13 +28,12 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                    texlive-standalone \
                    tmux \
                    which && \
-    npm install -g pyright && \
     printf '%s\n' 'exit() {' '    echo "Formatting on shell exit"' '    format.sh' '    builtin exit "$@"' '}' >> ~/.bashrc && \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
 
-# Build stage: create the venv and install the package + its deps (pulls click)
-# and ruff — all package downloads happen here, at image-build time, not at run
+# Build stage: create the venv and install the package + its deps (pulls click),
+# ruff, and basedpyright (the Emacs language server; its wheel brings Node.js) — all package downloads happen here, at image-build time, not at run
 # time. bashrc activates the venv for interactive shells. Manifest is COPY'd
 # before src so a source-only change doesn't invalidate the dependency layer.
 COPY pyproject.toml /root/texExpToPng/pyproject.toml
@@ -46,7 +42,7 @@ COPY src /root/texExpToPng/src
 RUN --mount=type=cache,target=/root/.cache/pip \
     python3 -m venv /venv && \
     /venv/bin/pip install --upgrade pip && \
-    /venv/bin/pip install ruff -e /root/texExpToPng && \
+    /venv/bin/pip install ruff basedpyright -e /root/texExpToPng && \
     echo "source /venv/bin/activate" >> ~/.bashrc
 
 
