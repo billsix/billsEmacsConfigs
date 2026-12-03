@@ -1,11 +1,11 @@
 # texExpToPng — Java
 
-The **Java** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **Java** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**Eclipse JDT LS** via lsp-java). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**Eclipse JDT LS** via lsp-java). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -39,10 +39,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + Eclipse JDT LS
 ```
 
-All building and dependency downloads happen at `make image` time (in the
-Dockerfile): `mvn package` pulls `picocli` + build plugins and produces a shaded
-runnable jar; jdtls is pre-installed to `/opt/jdtls` — so nothing downloads at
-runtime.
+All building and dependency downloads happen at `make image` time (in the Dockerfile):
+`mvn package` pulls `picocli` + build plugins and produces a shaded runnable jar; jdtls
+is pre-installed to `/opt/jdtls` — so nothing downloads at runtime.
 
 ## License
 

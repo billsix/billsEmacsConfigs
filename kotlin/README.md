@@ -1,11 +1,11 @@
 # texExpToPng — Kotlin
 
 The **Kotlin** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling with
+`latex`, and rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**kotlin-language-server**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**kotlin-language-server**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -39,10 +39,10 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + kotlin-language-server
 ```
 
-All building and dependency downloads happen at `make image` time (in the
-Dockerfile): `gradle installDist` pulls the Kotlin plugin and `clikt` and builds
-a runnable distribution — so `make example`/`make shell` do no runtime downloads.
-Uses Gradle 9.6.1 on Fedora's stock JDK 25 (bytecode target 21).
+All building and dependency downloads happen at `make image` time (in the Dockerfile):
+`gradle installDist` pulls the Kotlin plugin and `clikt` and builds a runnable
+distribution — so `make example`/`make shell` do no runtime downloads. Uses Gradle 9.6.1
+on Fedora's stock JDK 25 (bytecode target 21).
 
 ## License
 

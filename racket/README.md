@@ -1,11 +1,11 @@
 # texExpToPng — Racket
 
 The **Racket** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling with
+`latex`, and rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**racket-langserver**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**racket-langserver**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -39,9 +39,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + racket-langserver
 ```
 
-All building happens at `make image` time (in the Dockerfile); racket-langserver
-is installed via `raco pkg` for the LSP — so `make example`/`make shell` do no
-runtime downloads.
+All building happens at `make image` time (in the Dockerfile); racket-langserver is
+installed via `raco pkg` for the LSP — so `make example`/`make shell` do no runtime
+downloads.
 
 ## License
 

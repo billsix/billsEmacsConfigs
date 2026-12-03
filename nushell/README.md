@@ -1,11 +1,11 @@
 # texExpToPng — Nushell
 
 The **Nushell** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling with
+`latex`, and rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**`nu --lsp`**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**`nu --lsp`**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -38,8 +38,8 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + nu's built-in LSP
 ```
 
-The image installs the Nushell binary at `make image` time and copies the script
-onto `PATH` — so `make example`/`make shell` do no runtime downloads.
+The image installs the Nushell binary at `make image` time and copies the script onto
+`PATH` — so `make example`/`make shell` do no runtime downloads.
 
 ## License
 

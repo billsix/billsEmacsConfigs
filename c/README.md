@@ -1,12 +1,12 @@
 # texExpToPng — C
 
-The **C** implementation of texExpToPng, and the reference/template project for
-this repo (see the repo root `README.md`). A tiny CLI that turns a LaTeX/TeX math
-expression into a PNG: it wraps the expression in a `standalone` LaTeX document,
-compiles it with `latex`, and rasterizes the result with `dvipng`.
+The **C** implementation of texExpToPng, and the reference/template project for this
+repo (see the repo root `README.md`). A tiny CLI that turns a LaTeX/TeX math expression
+into a PNG: it wraps the expression in a `standalone` LaTeX document, compiles it with
+`latex`, and rasterizes the result with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs
-LSP config (clangd for C). Nothing here depends on the other language folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(clangd for C). Nothing here depends on the other language folders.
 
 ## Usage
 
@@ -19,8 +19,8 @@ texExpToPng --file expr.tex --size 800 --output out.png
 - `--exp` / `-e` — the LaTeX expression (or `--file` / `-f` to read from a file)
 - `--size` / `-s` — output DPI (required)
 - `--output` / `-o` — PNG path (required)
-- `--bg` / `-b`, `--fg` / `-g` — optional dvipng background/foreground colors
-  (e.g. `--bg Transparent --fg "rgb 1.0 1.0 1.0"`); default is black-on-white
+- `--bg` / `-b`, `--fg` / `-g` — optional dvipng background/foreground colors (e.g.
+  `--bg Transparent --fg "rgb 1.0 1.0 1.0"`); default is black-on-white
 
 Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 

@@ -1,11 +1,11 @@
 # texExpToPng — Go
 
-The **Go** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **Go** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**gopls**). Nothing here depends on the other language folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**gopls**). Nothing here depends on the other language folders.
 
 ## Usage
 
@@ -39,9 +39,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + gopls LSP
 ```
 
-All building and dependency downloads happen at `make image` time (in the
-Dockerfile): `go mod download` + `go build` pull `pflag` from the module proxy
-and install the binary — so `make example`/`make shell` do no runtime downloads.
+All building and dependency downloads happen at `make image` time (in the Dockerfile):
+`go mod download` + `go build` pull `pflag` from the module proxy and install the binary
+— so `make example`/`make shell` do no runtime downloads.
 
 ## License
 

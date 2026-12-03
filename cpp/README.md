@@ -1,11 +1,11 @@
 # texExpToPng — C++
 
-The **C++** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **C++** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**clangd**). Nothing here depends on the other language folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**clangd**). Nothing here depends on the other language folders.
 
 ## Usage
 
@@ -39,9 +39,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + clangd LSP
 ```
 
-All building happens at `make image` time (in the Dockerfile) — `make example`
-runs the prebuilt binary, `make shell` works off the bat with clangd's
-`compile_commands.json` already present.
+All building happens at `make image` time (in the Dockerfile) — `make example` runs the
+prebuilt binary, `make shell` works off the bat with clangd's `compile_commands.json`
+already present.
 
 ## License
 

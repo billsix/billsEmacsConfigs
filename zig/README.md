@@ -1,11 +1,11 @@
 # texExpToPng — Zig
 
-The **Zig** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **Zig** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**zls**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**zls**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -24,8 +24,8 @@ Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 
 ## Build
 
-Compiled with the Zig toolchain (0.16); CLI parsing uses the standard library
-(no third-party deps).
+Compiled with the Zig toolchain (0.16); CLI parsing uses the standard library (no
+third-party deps).
 
 ```sh
 zig build-exe src/main.zig -O ReleaseSafe --name texExpToPng
@@ -40,9 +40,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + zls
 ```
 
-All building happens at `make image` time (in the Dockerfile); `zls` 0.16.0
-(matching Fedora's `zig` 0.16.0) is installed for the LSP — so `make example`/
-`make shell` do no runtime downloads.
+All building happens at `make image` time (in the Dockerfile); `zls` 0.16.0 (matching
+Fedora's `zig` 0.16.0) is installed for the LSP — so `make example`/ `make shell` do no
+runtime downloads.
 
 ## License
 

@@ -1,11 +1,11 @@
 # texExpToPng — Haskell
 
 The **Haskell** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling with
+`latex`, and rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**haskell-language-server**). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**haskell-language-server**). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -40,10 +40,10 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + haskell-language-server
 ```
 
-All building and dependency downloads happen at `make image` time (in the
-Dockerfile): `cabal install` pulls `optparse-applicative` from Hackage and
-installs the binary — so `make example`/`make shell` do no runtime downloads.
-Uses Fedora's stock GHC (9.10) + the HLS generic binary.
+All building and dependency downloads happen at `make image` time (in the Dockerfile):
+`cabal install` pulls `optparse-applicative` from Hackage and installs the binary — so
+`make example`/`make shell` do no runtime downloads. Uses Fedora's stock GHC (9.10) +
+the HLS generic binary.
 
 ## License
 

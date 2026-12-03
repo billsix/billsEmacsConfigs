@@ -1,11 +1,11 @@
 # texExpToPng — C# / .NET
 
-The **C#** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math
-expression into a PNG by wrapping it in a `standalone` LaTeX document, compiling
-with `latex`, and rasterizing with `dvipng`.
+The **C#** implementation of texExpToPng: a CLI that turns a LaTeX/TeX math expression
+into a PNG by wrapping it in a `standalone` LaTeX document, compiling with `latex`, and
+rasterizing with `dvipng`.
 
-Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP
-config (**csharp-ls** via eglot). Nothing here depends on the other folders.
+Standalone — this folder has its own Dockerfile, Makefile, and vendored Emacs LSP config
+(**csharp-ls** via eglot). Nothing here depends on the other folders.
 
 ## Usage
 
@@ -40,10 +40,9 @@ make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + csharp-ls
 ```
 
-All building and dependency downloads happen at `make image` time (in the
-Dockerfile): `dotnet publish` pulls `CommandLineParser` from NuGet, and csharp-ls
-is installed as a global tool — so `make example`/`make shell` do no runtime
-downloads.
+All building and dependency downloads happen at `make image` time (in the Dockerfile):
+`dotnet publish` pulls `CommandLineParser` from NuGet, and csharp-ls is installed as a
+global tool — so `make example`/`make shell` do no runtime downloads.
 
 ## License
 
