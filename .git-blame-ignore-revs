@@ -9,3 +9,9 @@ ba5550e8827c66f77dbcd0232ae7219cd68a4b46
 
 # c, cpp: reformat with the one-argument-per-line clang-format (2026-12-03)
 6a5e438c18360c71c82f49e2550611b9b9241e34
+
+# ruff format of the files that had drifted, before the trailing commas
+f22b68b02715d22d4d1850498dd96936de1a41c2
+
+# ruff format after trailing commas: wrapped calls stack one argument per line
+eda51f0999cffe6477f61b2b733d3547a8dd2a57

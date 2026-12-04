@@ -5,7 +5,6 @@ ARG USE_EMACS=0
 
 COPY entrypoint/dotfiles/.lldbinit /root/.lldbinit
 COPY .clang-format /root
-COPY entrypoint/buildDebug.sh /usr/local/bin
 COPY entrypoint/format.sh /usr/local/bin
 COPY entrypoint/lint.sh /usr/local/bin
 COPY entrypoint/shell.sh /usr/local/bin
@@ -56,7 +55,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 # compile_commands.json for clangd.
 COPY meson.build /root/texExpToPng/meson.build
 COPY src /root/texExpToPng/src
-RUN /usr/local/bin/buildDebug.sh
+RUN --mount=type=bind,source=entrypoint/buildDebug.sh,target=/usr/local/bin/buildDebug.sh \
+    /usr/local/bin/buildDebug.sh
 
 
 ENTRYPOINT ["/entrypoint.sh"]
