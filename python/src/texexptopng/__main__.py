@@ -40,12 +40,18 @@ def _run(cmd: list[str]) -> None:
     help="File containing the LaTeX expression.",
 )
 @click.option(
-    "--size", "-s", type=int, required=True, help="DPI size for output.",
+    "--size",
+    "-s",
+    type=int,
+    required=True,
+    help="DPI size for output.",
 )
 @click.option("--output", "-o", required=True, help="Output PNG filename.")
 @click.option("--bg", "-b", help='dvipng background color, e.g. "Transparent".')
 @click.option(
-    "--fg", "-g", help='dvipng foreground color, e.g. "rgb 1.0 1.0 1.0".',
+    "--fg",
+    "-g",
+    help='dvipng foreground color, e.g. "rgb 1.0 1.0 1.0".',
 )
 def main(
     expression: str | None,
