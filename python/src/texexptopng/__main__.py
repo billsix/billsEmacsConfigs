@@ -22,7 +22,7 @@ _TEMPLATE = r"""\documentclass{standalone}
 
 def _run(cmd: list[str]) -> None:
     """Run ``cmd``; on non-zero exit, print its stderr and abort (as the C original)."""
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, check=False, capture_output=True, text=True)
     if result.returncode != 0:
         sys.stderr.write(f"{cmd[0]} command failed\n")
         if result.stderr:
