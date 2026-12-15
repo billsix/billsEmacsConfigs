@@ -37,7 +37,7 @@ A non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building happens in the Dockerfile:** after the
+Fedora-45 + podman template. **All building happens in the Dockerfile:** after the
 toolchain (`clang`, `clang-tools-extra`, `meson`, TeX Live) it COPYs `meson.build` +
 `src/` and runs `buildDebug.sh` (meson setup + compile + install → binary on PATH,
 `builddir` + `compile_commands.json` baked in). So `make example` runs the prebuilt

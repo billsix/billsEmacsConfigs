@@ -37,7 +37,7 @@ A non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`ghc`, `cabal-install`, TeX Live) it downloads
 haskell-language-server, then COPYs the `.cabal` + `src/` and `cabal install` (pulling
 optparse-applicative from Hackage) installs the binary to `/usr/local/bin`. So

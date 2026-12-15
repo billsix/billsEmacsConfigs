@@ -38,7 +38,7 @@ Non-zero subprocess exit prints the tool's stderr and aborts (mirrors the C orig
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`python3`, TeX Live) it creates `/venv` and
 `pip install -e .` (pulling `click`) + `ruff` + `basedpyright`. So `make example` just
 runs the prebuilt package via the entrypoint, and `make shell` works off the bat (venv

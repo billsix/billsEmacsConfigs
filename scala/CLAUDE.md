@@ -36,7 +36,7 @@ A non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`java-25-openjdk-devel`, TeX Live) it downloads
 scala-cli + coursier and installs Metals, then COPYs `src/` and `scala-cli package`
 (pulling Scala + scopt from Maven Central) builds a fat jar, plus a `texExpToPng`

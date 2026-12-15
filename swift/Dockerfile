@@ -41,7 +41,7 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     printf '%s\n' 'exit() {' '    echo "Formatting on shell exit"' '    format.sh' '    builtin exit "$@"' '}' >> ~/.bashrc && \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc
 
-# Swift toolchain (the fedora39 build runs on Fedora 44); includes sourcekit-lsp
+# Swift toolchain (the fedora39 build runs on Fedora 45); includes sourcekit-lsp
 # and swift-format. Downloaded + extracted at image build.
 RUN mkdir -p /opt/swift && \
     curl -L https://download.swift.org/swift-6.1.2-release/fedora39/swift-6.1.2-RELEASE/swift-6.1.2-RELEASE-fedora39.tar.gz \

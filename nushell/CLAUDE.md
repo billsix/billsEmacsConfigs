@@ -35,7 +35,7 @@ aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. No compile: the Dockerfile downloads the static Nushell
+Fedora-45 + podman template. No compile: the Dockerfile downloads the static Nushell
 binary to `/opt/nushell` (→ `nu` on PATH), installs `nushell-mode` via MELPA, adds TeX
 Live, and copies `src/texExpToPng.nu` onto `PATH`. `make example` runs the installed
 script; `make shell` works off the bat.

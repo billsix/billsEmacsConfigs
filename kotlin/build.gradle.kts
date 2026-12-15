@@ -13,8 +13,9 @@ dependencies {
     implementation("com.github.ajalt.clikt:clikt:4.4.0")
 }
 
-// Fedora 44 ships JDK 25; pin the bytecode target to 21 (which Kotlin supports
-// and which runs fine on JDK 25) so Kotlin/Java targets agree.
+// The image installs JDK 25 (java-25-openjdk-devel); pin the bytecode target to
+// 21 (which Kotlin supports and which runs fine on JDK 25) so Kotlin/Java
+// targets agree.
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)

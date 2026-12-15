@@ -34,7 +34,7 @@ A non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building happens in the Dockerfile:** after the
+Fedora-45 + podman template. **All building happens in the Dockerfile:** after the
 toolchain (`zig`, TeX Live) it downloads zls, then COPYs `src/` and
 `zig build-exe … -O ReleaseSafe` installs the binary to `/usr/local/bin`. So
 `make example` runs the prebuilt binary, and `make shell` works off the bat.

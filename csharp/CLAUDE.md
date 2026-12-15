@@ -35,7 +35,7 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`dotnet-sdk-8.0`, TeX Live) it installs csharp-ls as
 a global tool, then COPYs the csproj + `Program.cs` and `dotnet publish` (pulling
 CommandLineParser from NuGet) → app, plus a `texExpToPng` wrapper on PATH (`dotnet …`).
