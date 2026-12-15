@@ -43,7 +43,7 @@ make shell     # dev shell with Emacs + sourcekit-lsp
 All building and dependency downloads happen at `make image` time (in the Dockerfile):
 the Swift toolchain is installed to `/opt/swift`, and `swift build` pulls
 `swift-argument-parser` — so `make example`/`make shell` do no runtime downloads. (Uses
-the Swift 6.1.2 `fedora39` toolchain, which runs on Fedora 44.)
+the Swift 6.1.2 `fedora39` toolchain, which runs on Fedora 45.)
 
 ## License
 

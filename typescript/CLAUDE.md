@@ -34,7 +34,7 @@ Non-zero subprocess exit prints the tool's stderr and aborts (mirrors the C orig
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`nodejs`, `npm`, TeX Live) it `npm i -g`
 typescript-language-server, then COPYs `package.json`/`tsconfig.json`/`src/`, runs
 `npm install` (pulling commander/typescript/prettier) + `npm run build` (tsc → `dist/`),

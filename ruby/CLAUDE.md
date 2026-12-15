@@ -34,7 +34,7 @@ A failed subprocess (`system` returns false) prints "<tool> command failed" and 
 
 ## Build / container workflow
 
-Fedora-44 + podman template. No compile: the Dockerfile installs `ruby` + `ruby-lsp`
+Fedora-45 + podman template. No compile: the Dockerfile installs `ruby` + `ruby-lsp`
 (gem) + TeX Live and copies `src/texExpToPng.rb` onto `PATH`. `make example` runs the
 installed script; `make shell` works off the bat.
 

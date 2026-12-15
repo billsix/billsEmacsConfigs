@@ -33,7 +33,7 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. There's no compile: the Dockerfile installs
+Fedora-45 + podman template. There's no compile: the Dockerfile installs
 bash-language-server (npm) + shfmt + TeX Live and copies `src/texExpToPng` onto `PATH`.
 `make example` runs the installed script; `make shell` works off the bat.
 

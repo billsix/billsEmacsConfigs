@@ -35,7 +35,7 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`java-latest-openjdk-devel`, `maven`, TeX Live) it
 downloads jdtls + google-java-format, then COPYs `pom.xml` + `src/` and `mvn package`
 (pulling picocli + build plugins into the image's `~/.m2`) → shaded jar, plus a

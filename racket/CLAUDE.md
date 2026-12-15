@@ -35,7 +35,7 @@ No dependency on the sibling folders.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package installs happen in the
+Fedora-45 + podman template. **All building + package installs happen in the
 Dockerfile:** after `racket` + TeX Live it `raco pkg install`s racket-langserver, then
 COPYs `src/` and `raco exe` compiles the launcher to `/usr/local/bin`. So `make example`
 runs the prebuilt binary, and `make shell` works off the bat.

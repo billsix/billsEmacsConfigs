@@ -114,11 +114,11 @@ Details to verify per project as it's built; captured here so the plan is concre
 | **Go** | gopls | `dnf: golang` + `go install golang.org/x/tools/gopls@latest` | `go-mode` + lsp-mode | go modules | gofmt / goimports |
 | **TypeScript** | typescript-language-server (or vtsls) | `dnf: nodejs npm` + `npm i -g typescript typescript-language-server` | `typescript-mode` / `tsx` + lsp-mode | npm + `tsconfig.json` | prettier |
 | **C# / .NET** | Roslyn / OmniSharp (`csharp-ls` alt) | .NET SDK (`dnf: dotnet-sdk-8.0` or MS repo) | `csharp-mode` + `lsp-csharp` | `dotnet` / MSBuild | `dotnet format` / csharpier |
-| **Swift** | sourcekit-lsp | Swift toolchain for Fedora (tarball; no official dnf) | `swift-mode` + lsp-mode | Swift Package Manager (`swift build`) | swift-format |
+| **Swift** | sourcekit-lsp | swift.org toolchain tarball (Fedora 45 also has `dnf: swift-lang`) | `swift-mode` + lsp-mode | Swift Package Manager (`swift build`) | swift-format |
 
-Riskiest installs to scope early: **Swift** (no official Fedora package — toolchain
-tarball, may be the fiddliest base image), **C#/.NET** (SDK via MS repo or dnf module),
-**Kotlin** (KLS is not on MELPA-adjacent infra; needs a release fetch).
+Riskiest installs to scope early: **Swift** (the swift.org toolchain tarball, though
+Fedora 45 also packages `swift-lang` 6.3.2), **C#/.NET** (SDK via MS repo or dnf
+module), **Kotlin** (KLS is not on MELPA-adjacent infra; needs a release fetch).
 
 ### Dependency management (Bill, 2026-07-09)
 

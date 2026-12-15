@@ -36,7 +36,7 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`java-latest-openjdk-devel`, TeX Live) it downloads
 Gradle + kotlin-language-server + ktlint, then COPYs the Gradle files + `src/` and
 `gradle shadowJar` (pulling the Kotlin/shadow plugins + clikt) builds the fat jar, plus

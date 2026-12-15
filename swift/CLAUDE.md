@@ -10,8 +10,10 @@ eglot). No dependency on the sibling folders.
 
 ## Status
 
-- **Language:** Swift 6.1.2 (Swift Package Manager). Uses the `fedora39` toolchain (runs
-  on Fedora 44 — Swift has no official Fedora dnf package).
+- **Language:** Swift 6.1.2 (Swift Package Manager). Uses swift.org's `fedora39`
+  toolchain tarball, which runs on Fedora 45. Fedora 45 also packages Swift
+  (`swift-lang` 6.3.2, with `sourcekit-lsp` and `swift-format`); the image does not use
+  it.
 - **Dep:** [`swift-argument-parser`](https://github.com/apple/swift-argument-parser) for
   the CLI. Runtime shells out to **`latex`** and **`dvipng`** (TeX Live).
 - Source: `Sources/texExpToPng/TexExpToPng.swift`. Binary `texExpToPng`.
@@ -35,7 +37,7 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain deps + TeX Live, it downloads the Swift 6.1.2
 `fedora39` toolchain to `/opt/swift`, then COPYs `Package.swift` + `Sources/` and
 `swift build -c release` (pulling swift-argument-parser via SPM) and installs the binary

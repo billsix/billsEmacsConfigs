@@ -35,7 +35,7 @@ Non-zero subprocess exit prints the tool's stderr and aborts (mirrors the C orig
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`rust`, `cargo`, `rust-analyzer`, `rustfmt`, TeX
 Live) it COPYs `Cargo.toml` + `src/` and `cargo build --release` (pulling `clap` from
 crates.io into the image's `~/.cargo`) and installs the binary to `/usr/local/bin`. So

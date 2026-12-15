@@ -38,7 +38,7 @@ aborts.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **The app builds with Fedora's toolchain in the
+Fedora-45 + podman template. **The app builds with Fedora's toolchain in the
 Dockerfile:** after `ocaml` + `ocaml-dune` + `ocaml-cmdliner` + TeX Live it COPYs
 `dune-project` + `src/` and `dune build` compiles the bytecode exe, installed to
 `/usr/local/bin`. Then `opam install ocaml-lsp-server` (system switch) provides the LSP.

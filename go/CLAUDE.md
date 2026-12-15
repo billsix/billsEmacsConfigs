@@ -34,7 +34,7 @@ Non-zero subprocess exit prints the tool's output and aborts (mirrors the C orig
 
 ## Build / container workflow
 
-Fedora-44 + podman template. **All building + package downloads happen in the
+Fedora-45 + podman template. **All building + package downloads happen in the
 Dockerfile:** after the toolchain (`golang`, TeX Live) it `go install`s gopls, then
 COPYs `go.mod` + `main.go` and `go mod download` + `go build` (pulling `pflag` into the
 image's module cache) and installs the binary to `/usr/local/bin`. So `make example`

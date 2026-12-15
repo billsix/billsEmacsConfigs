@@ -45,7 +45,7 @@ It checks each subprocess's exit status and prints the tool's stderr on failure.
 
 ## Build / container workflow
 
-Fedora-44 + podman template. Key `make` targets: `help` (default), `image` (builds
+Fedora-45 + podman template. Key `make` targets: `help` (default), `image` (builds
 `texexptopng-c`: TeX Live + toolchain, **then compiles + installs the CLI as an
 image-build stage**), `shell` (dev shell, formats first), `format`, `example`,
 `update-emacs-packages`, `image-export`/`image-import`.
