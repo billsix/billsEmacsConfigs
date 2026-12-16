@@ -1,0 +1,15 @@
+root = true
+
+[*.cs]
+# Annotate every binding: explicit types, never `var` (IDE0008 on, IDE0007 off).
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = false:warning
+csharp_style_var_elsewhere = false:warning
+dotnet_diagnostic.IDE0008.severity = warning
+dotnet_diagnostic.IDE0007.severity = none
+# Total dispatch: missing enum members in a switch statement / expression.
+dotnet_diagnostic.IDE0010.severity = warning
+dotnet_diagnostic.IDE0072.severity = warning
+# Formatting (IDE0055) and naming (IDE1006) fail the build too.
+dotnet_diagnostic.IDE0055.severity = warning
+dotnet_diagnostic.IDE1006.severity = warning

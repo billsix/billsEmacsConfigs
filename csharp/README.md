@@ -24,7 +24,7 @@ Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 
 ## Build
 
-A .NET (net8.0) project; CLI built with
+A .NET (net10.0) project; CLI built with
 [`CommandLineParser`](https://github.com/commandlineparser/commandline).
 
 ```sh
@@ -36,6 +36,7 @@ Or use the bundled Fedora podman container (TeX Live + csharp-ls + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-csharp) — dotnet publishes the app
+make format    # dotnet format, then build with warnings as errors
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + csharp-ls
 ```

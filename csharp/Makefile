@@ -24,6 +24,8 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 SOURCE_FILES_TO_MOUNT = \
      -v ./texexptopng.csproj:/root/texExpToPng/texexptopng.csproj:Z \
      -v ./Program.cs:/root/texExpToPng/Program.cs:Z \
+     -v ./.editorconfig:/root/texExpToPng/.editorconfig:Z \
+     -v ./global.json:/root/texExpToPng/global.json:Z \
 
 SHELL_SCRIPTS_TO_MOUNT = \
     -v ./entrypoint/shell.sh:/usr/local/bin/shell.sh:Z \
@@ -113,8 +115,8 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format the C# code with dotnet format
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format the C# code with dotnet format, then build it (warnings are errors)
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -122,7 +124,7 @@ format: image ## Format the C# code with dotnet format
 
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt app)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 
