@@ -34,6 +34,7 @@ Or use the bundled Fedora podman container (TeX Live + Nushell + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-nushell) — installs nushell
+make format    # nu-check --debug on every .nu file, then the @example tests
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + nu's built-in LSP
 ```
