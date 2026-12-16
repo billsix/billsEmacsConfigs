@@ -28,14 +28,16 @@ Compiled with the Zig toolchain (0.16); CLI parsing uses the standard library (n
 third-party deps).
 
 ```sh
-zig build-exe src/main.zig -O ReleaseSafe --name texExpToPng
-./texExpToPng --exp "E = 5" --size 800 --output out.png
+zig build -Doptimize=ReleaseSafe
+zig build test
+./zig-out/bin/texExpToPng --exp "E = 5" --size 800 --output out.png
 ```
 
 Or use the bundled Fedora podman container (TeX Live + zls + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-zig) — compiles the binary
+make format    # zig fmt, then build and run the tests
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + zls
 ```

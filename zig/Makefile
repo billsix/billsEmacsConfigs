@@ -23,6 +23,8 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 
 SOURCE_FILES_TO_MOUNT = \
      -v ./src:/root/texExpToPng/src:Z \
+     -v ./build.zig:/root/texExpToPng/build.zig:Z \
+     -v ./build.zig.zon:/root/texExpToPng/build.zig.zon:Z \
 
 SHELL_SCRIPTS_TO_MOUNT = \
     -v ./entrypoint/shell.sh:/usr/local/bin/shell.sh:Z \
@@ -112,8 +114,8 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format the Zig code with zig fmt
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format the Zig code with zig fmt, then build and run the tests
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -121,7 +123,7 @@ format: image ## Format the Zig code with zig fmt
 
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt binary)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 

@@ -2,11 +2,6 @@ FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
-COPY entrypoint/format.sh /usr/local/bin
-COPY entrypoint/shell.sh /usr/local/bin
-COPY entrypoint/entrypoint.sh /
-
-
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
@@ -36,11 +31,16 @@ RUN mkdir -p /opt/zls && \
       | tar xJ --no-same-owner -C /opt/zls && \
     ln -sf /opt/zls/zls /usr/local/bin/zls
 
-# Build stage: compile the binary at image build (Zig's std lib only, no
-# third-party deps). Installed to /usr/local/bin.
+COPY entrypoint/format.sh /usr/local/bin
+COPY entrypoint/shell.sh /usr/local/bin
+COPY entrypoint/entrypoint.sh /
+
+# Build stage: `zig build` at image build (Zig's std lib only, no third-party deps)
+# installs the binary to /usr/local/bin.
+COPY build.zig build.zig.zon /root/texExpToPng/
 COPY src /root/texExpToPng/src
 RUN cd /root/texExpToPng && \
-    zig build-exe src/main.zig -O ReleaseSafe -femit-bin=/usr/local/bin/texExpToPng
+    zig build -Doptimize=ReleaseSafe --prefix /usr/local
 
 
 ENTRYPOINT ["/entrypoint.sh"]
