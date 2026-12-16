@@ -1,5 +1,9 @@
-// Command texExpToPng renders a LaTeX/TeX math expression to a PNG via
-// `latex` + `dvipng`. Go port of the C texExpToPng CLI.
+// Texexptopng renders a LaTeX/TeX math expression to a PNG with `latex` and
+// `dvipng`.
+//
+// Usage:
+//
+//	texExpToPng (--exp EXPRESSION | --file PATH) --size DPI --output PNG [--bg COLOR] [--fg COLOR]
 package main
 
 import (
@@ -11,34 +15,54 @@ import (
 	flag "github.com/spf13/pflag"
 )
 
-const template = `\documentclass{standalone}
+const template string = `\documentclass{standalone}
 \usepackage{amsmath}
 \begin{document}
 %s
 \end{document}
 `
 
-// run executes name+args; on failure it prints the tool's output and aborts
-// (mirrors the C original).
-func run(name string, args ...string) {
+// run runs the program name with args. If it fails, the error carries the
+// program's combined stdout and stderr.
+func run(name string, args ...string) error {
 	out, err := exec.Command(name, args...).CombinedOutput()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "%s command failed\n", name)
-		if len(out) > 0 {
-			os.Stderr.Write(out)
-			fmt.Fprintln(os.Stderr)
-		}
-		os.Exit(1)
+		return fmt.Errorf("%s command failed: %w\n%s", name, err, out)
 	}
+	return nil
+}
+
+// dvipngArgs returns the dvipng arguments that render formula.dvi at size DPI
+// into output, with the background and foreground colors bg and fg when they
+// are not empty.
+func dvipngArgs(size int, bg string, fg string, output string) []string {
+	var args []string = []string{"-D", strconv.Itoa(size), "-T", "tight"}
+	if bg != "" {
+		args = append(args, "-bg", bg)
+	}
+	if fg != "" {
+		args = append(args, "-fg", fg)
+	}
+	return append(args, "-o", output, "formula.dvi")
 }
 
 func main() {
-	expression := flag.StringP("exp", "e", "", "LaTeX expression to render")
-	file := flag.StringP("file", "f", "", "File containing the LaTeX expression")
-	size := flag.IntP("size", "s", 0, "DPI size for output")
-	output := flag.StringP("output", "o", "", "Output PNG filename")
-	bg := flag.StringP("bg", "b", "", `dvipng background color, e.g. "Transparent"`)
-	fg := flag.StringP("fg", "g", "", `dvipng foreground color, e.g. "rgb 1.0 1.0 1.0"`)
+	var expression *string = flag.StringP("exp", "e", "", "LaTeX expression to render")
+	var file *string = flag.StringP("file", "f", "", "File containing the LaTeX expression")
+	var size *int = flag.IntP("size", "s", 0, "DPI size for output")
+	var output *string = flag.StringP("output", "o", "", "Output PNG filename")
+	var bg *string = flag.StringP(
+		"bg",
+		"b",
+		"",
+		`dvipng background color, e.g. "Transparent"`,
+	)
+	var fg *string = flag.StringP(
+		"fg",
+		"g",
+		"",
+		`dvipng foreground color, e.g. "rgb 1.0 1.0 1.0"`,
+	)
 	flag.Parse()
 
 	if *expression == "" && *file == "" {
@@ -50,33 +74,34 @@ func main() {
 		os.Exit(1)
 	}
 
-	expr := *expression
+	var latexSource string = *expression
 	if *file != "" {
 		data, err := os.ReadFile(*file)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error reading file '%s': %v\n", *file, err)
+			fmt.Fprintf(os.Stderr, "read %s: %v\n", *file, err)
 			os.Exit(1)
 		}
-		expr = string(data)
+		latexSource = string(data)
 	}
 
-	doc := fmt.Sprintf(template, expr)
-	if err := os.WriteFile("formula.tex", []byte(doc), 0o644); err != nil {
-		fmt.Fprintf(os.Stderr, "Failed to write formula.tex: %v\n", err)
+	// The standalone LaTeX document around the expression.
+	if err := os.WriteFile(
+		"formula.tex",
+		[]byte(fmt.Sprintf(template, latexSource)),
+		0o644,
+	); err != nil {
+		fmt.Fprintf(os.Stderr, "write formula.tex: %v\n", err)
 		os.Exit(1)
 	}
 
-	run("latex", "formula.tex")
-
-	dvipng := []string{"-D", strconv.Itoa(*size), "-T", "tight"}
-	if *bg != "" {
-		dvipng = append(dvipng, "-bg", *bg)
+	if err := run("latex", "formula.tex"); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	if *fg != "" {
-		dvipng = append(dvipng, "-fg", *fg)
+	if err := run("dvipng", dvipngArgs(*size, *bg, *fg, *output)...); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	dvipng = append(dvipng, "-o", *output, "formula.dvi")
-	run("dvipng", dvipng...)
 
 	fmt.Printf("PNG successfully created at %s\n", *output)
 }

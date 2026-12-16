@@ -1,0 +1,9 @@
+enable-default-rules = true
+
+# House style annotates every binding (go-coding-standard.md, "Type annotations"),
+# so this rule's "should omit type T from declaration" is the advice it overrides.
+[rule.var-declaration]
+Disabled = true
+
+# A switch needs a default clause (total dispatch).
+[rule.enforce-switch-style]

@@ -22,6 +22,10 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 
 
 SOURCE_FILES_TO_MOUNT = \
+     -v ./go.sum:/root/texExpToPng/go.sum:Z \
+     -v ./main_test.go:/root/texExpToPng/main_test.go:Z \
+     -v ./revive.toml:/root/texExpToPng/revive.toml:Z \
+     -v ./staticcheck.conf:/root/texExpToPng/staticcheck.conf:Z \
      -v ./go.mod:/root/texExpToPng/go.mod:Z \
      -v ./main.go:/root/texExpToPng/main.go:Z \
 
@@ -113,16 +117,24 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format the Go code with gofmt
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format with gofmt, then run go vet, staticcheck, revive, exhaustive and go test
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
 		/usr/local/bin/format.sh
 
+.PHONY: check
+check: image ## Gate: the same, but fail on a gofmt diff instead of rewriting
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
+		--entrypoint /bin/bash \
+		$(FILES_TO_MOUNT) \
+		$(CONTAINER_NAME) \
+		/usr/local/bin/format.sh --check
+
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt binary)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 
