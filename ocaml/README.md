@@ -28,20 +28,22 @@ A Dune project; CLI built with [`cmdliner`](https://erratique.ch/software/cmdlin
 
 ```sh
 dune build
-dune exec src/main.bc.exe -- --exp "E = 5" --size 800 --output out.png
+dune exec src/main.exe -- --exp "E = 5" --size 800 --output out.png
 ```
 
 Or use the bundled Fedora podman container (TeX Live + ocaml-lsp-server + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-ocaml) — dune builds the binary
+make format    # dune fmt (ocamlformat), dune build, dune runtest
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + ocaml-lsp-server
 ```
 
-All building happens at `make image` time (in the Dockerfile): dune compiles a bytecode
-executable using Fedora's `ocaml` + `cmdliner`, and `ocaml-lsp-server` is installed via
-opam for the LSP — so `make example`/`make shell` do no runtime downloads.
+All building happens at `make image` time (in the Dockerfile): dune compiles a native
+executable using Fedora's `ocaml` + `cmdliner` and runs the expect tests, and
+`ocamlformat` (pinned) and `ocaml-lsp-server` are installed via opam — so
+`make example`/`make shell` do no runtime downloads.
 
 ## License
 
