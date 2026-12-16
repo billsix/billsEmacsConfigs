@@ -1,0 +1,26 @@
+module TexExpToPng
+  class Error < StandardError
+  end
+
+  class Options < Data
+    attr_reader expression: String
+    attr_reader size: Integer
+    attr_reader output: String
+    attr_reader background: String?
+    attr_reader foreground: String?
+
+    def self.new: (expression: String, size: Integer, output: String, background: String?, foreground: String?) -> instance
+  end
+
+  def self.template: (String expression) -> String
+
+  def self.dvipng_args: (size: Integer, output: String, background: String?, foreground: String?) -> Array[String]
+
+  def self.run: (*String command) -> void
+
+  def self.parse: (Array[String] arguments) -> Options
+
+  def self.render: (Options options) -> void
+
+  def self.main: (Array[String] arguments) -> Integer
+end

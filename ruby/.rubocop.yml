@@ -1,0 +1,35 @@
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 4.0            # Fedora 45's Ruby; without it RuboCop parses as 2.7
+Layout/LineLength:
+  Max: 120                          # RuboCop's default; the style guide allows it
+Layout/FirstMethodArgumentLineBreak:
+  Enabled: true
+Layout/MultilineMethodArgumentLineBreaks:
+  Enabled: true
+Layout/MultilineArrayLineBreaks:
+  Enabled: true
+Layout/MultilineHashKeyLineBreaks:
+  Enabled: true
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: consistent_comma
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: consistent_comma
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: consistent_comma
+Style/MissingElse:
+  Enabled: true
+  EnforcedStyle: case
+Style/EmptyElse:
+  EnforcedStyle: empty
+  AllowComments: true
+Lint/ShadowingOuterLocalVariable:
+  Enabled: true
+Style/StringLiterals:
+  EnforcedStyle: double_quotes      # the example's existing style; either is the style guide's
+Layout/LeadingCommentSpace:
+  AllowSteepAnnotation: true        # keeps `x = 0 #: Integer`, which -a would break into `# :`
+  AllowRBSInlineAnnotation: true
+Metrics/MethodLength:
+  CountAsOne: [array, hash, heredoc, method_call]   # a call stacked one argument per line counts once
