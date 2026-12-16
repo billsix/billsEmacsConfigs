@@ -33,7 +33,8 @@ There is no build — `src/texExpToPng` is a Zsh script. Run it directly:
 Or use the bundled Fedora podman container (TeX Live + bash-language-server + Emacs):
 
 ```sh
-make image     # build the image (texexptopng-bash) — installs bash-language-server
+make image     # build the image (texexptopng-zsh) — installs bash-language-server
+make format    # shfmt, zsh -n, shellcheck on the tests, bats
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + bash-language-server
 ```
