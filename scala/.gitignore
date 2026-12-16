@@ -12,6 +12,7 @@ eln-cache/
 
 # scala / scala-cli / metals
 .scala-build/
+.bsp/
 .bloop/
 .metals/
 *.jar

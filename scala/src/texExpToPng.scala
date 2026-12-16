@@ -1,10 +1,7 @@
 // Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
-// Scala port of the C texExpToPng CLI (built with scala-cli).
-//> using scala "3.5.2"
-//> using dep "com.github.scopt::scopt:4.1.0"
-
 import scopt.OParser
 import scala.sys.process.*
+import scala.util.Using
 
 case class Config(
     exp: Option[String] = None,
@@ -12,26 +9,20 @@ case class Config(
     size: Int = 0,
     output: String = "",
     bg: Option[String] = None,
-    fg: Option[String] = None
+    fg: Option[String] = None,
 )
 
-def template(e: String): String =
-  s"""\\documentclass{standalone}
-     |\\usepackage{amsmath}
-     |\\begin{document}
-     |$e
-     |\\end{document}
-     |""".stripMargin
+/** Thrown when an external tool exits non-zero; `main` prints the message and exits 1. */
+class ToolFailed(message: String) extends Exception(message)
 
-// Run cmd; on non-zero exit print "<cmd> command failed" and abort.
+// Run cmd with this process's stdin, so latex sees end of input after an error
+// instead of waiting for it; throw ToolFailed if it exits non-zero.
 def run(cmd: Seq[String]): Unit =
-  if cmd.! != 0 then
-    System.err.println(s"${cmd.head} command failed")
-    sys.exit(1)
+  if cmd.!< != 0 then throw ToolFailed(s"${cmd.head} command failed")
 
 @main def main(args: String*): Unit =
-  val builder = OParser.builder[Config]
-  val parser =
+  val builder: scopt.OParserBuilder[Config] = OParser.builder[Config]
+  val parser: OParser[Unit, Config] =
     import builder.*
     OParser.sequence(
       programName("texExpToPng"),
@@ -40,30 +31,40 @@ def run(cmd: Seq[String]): Unit =
       opt[Int]('s', "size").required().action((x, c) => c.copy(size = x)),
       opt[String]('o', "output").required().action((x, c) => c.copy(output = x)),
       opt[String]('b', "bg").action((x, c) => c.copy(bg = Some(x))),
-      opt[String]('g', "fg").action((x, c) => c.copy(fg = Some(x)))
+      opt[String]('g', "fg").action((x, c) => c.copy(fg = Some(x))),
     )
 
   OParser.parse(parser, args, Config()) match
     case Some(cfg) =>
-      val expression = (cfg.exp, cfg.file) match
+      val expression: String = (cfg.exp, cfg.file) match
         case (Some(e), _)    => e
-        case (None, Some(f)) => scala.io.Source.fromFile(f).mkString
-        case (None, None) =>
+        case (None, Some(f)) => Using.resource(scala.io.Source.fromFile(f))(_.mkString)
+        case (None, None)    =>
           System.err.println("one of --exp/-e or --file/-f is required")
           sys.exit(1)
 
       java.nio.file.Files.writeString(
         java.nio.file.Paths.get("formula.tex"),
-        template(expression)
-      )
+        s"""\\documentclass{standalone}
+           |\\usepackage{amsmath}
+           |\\begin{document}
+           |$expression
+           |\\end{document}
+           |""".stripMargin,
+      ): Unit
 
-      run(Seq("latex", "formula.tex"))
-
-      val dvipng = Seq("dvipng", "-D", cfg.size.toString, "-T", "tight") ++
-        cfg.bg.toSeq.flatMap(b => Seq("-bg", b)) ++
-        cfg.fg.toSeq.flatMap(f => Seq("-fg", f)) ++
-        Seq("-o", cfg.output, "formula.dvi")
-      run(dvipng)
+      try
+        run(Seq("latex", "formula.tex"))
+        run(
+          Seq("dvipng", "-D", cfg.size.toString, "-T", "tight") ++
+            cfg.bg.toSeq.flatMap(b => Seq("-bg", b)) ++
+            cfg.fg.toSeq.flatMap(f => Seq("-fg", f)) ++
+            Seq("-o", cfg.output, "formula.dvi")
+        )
+      catch
+        case failure: ToolFailed =>
+          System.err.println(failure.getMessage)
+          sys.exit(1)
 
       println(s"PNG successfully created at ${cfg.output}")
     case None => sys.exit(1)
