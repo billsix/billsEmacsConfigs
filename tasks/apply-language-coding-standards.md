@@ -1,6 +1,6 @@
 # Apply the new per-language coding standards to the example projects
 
-**Status:** proposed — ready to start (the guides exist since 2026-12-16)
+**Status:** in progress (go-ahead 2026-12-16)
 
 **Priority:** 6
 
@@ -70,3 +70,37 @@ guide's section "What the billsEmacsConfigs example does today" has the detail.
 2. Where a guide was wrong, unclear or silent, fix it in runClaudeInContainer and its
    runCrushInContainer copy (a branch in each), citing this task.
 3. Point each `<lang>/CLAUDE.md` at its guide.
+
+## Decisions
+
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-16; the choices below
+were made by the agent at his direction, for him to review here.
+
+01. **One branch, `apply-language-coding-standards`, and one commit per language**, so
+    each language can be reviewed or reverted alone. Guide fixes go on a branch of the
+    same name in runClaudeInContainer and runCrushInContainer, byte-identical.
+02. **A tool Fedora does not package is installed pinned, in the image**, by a
+    bind-mounted install script as the template does it: ocamlformat from opam, RuboCop
+    from gem, the Racket `fmt` package from `raco pkg`, shfmt as the repositories
+    already fetch it. An unpinned install would let the gate change under the example,
+    the failure geometricalgebra hit with `ty`.
+03. **A gate that cannot run its tool fails**, instead of falling back or skipping, and
+    every `format.sh` that chains steps reports them all and fails if any failed
+    (`status=0; … || status=1; exit $status`).
+04. **Batch `make` targets drop `-it`** (format, example, build); `shell` keeps it.
+05. **The version mismatches are fixed in the example, not worked around:** csharp
+    targets the .NET the image installs; java uses a google-java-format release that
+    runs on the image's JDK; typescript gets a lockfile.
+06. **Error handling follows each guide:** Go and Zig return errors to `main` instead of
+    exiting from helpers.
+07. **Tests are added only where the guide's default test form is cheap in the example**
+    (Go `Example` functions, Rust-style inline blocks where the language has them); none
+    of the examples has tests today, and the request was to apply the standard, not to
+    build a test suite.
+08. **Each `<lang>/CLAUDE.md` names its guide** by its
+    github.com/billsix/runClaudeInContainer path.
+09. **Verification per language:** the image rebuilt, `make format` green and
+    idempotent, `make example` rendering a PNG.
+10. **The work is split across three helper agents** (five languages each, run in
+    parallel), because each language needs its own image build; the agent that started
+    this task reviews and commits each language's diff.
