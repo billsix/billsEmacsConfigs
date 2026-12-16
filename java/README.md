@@ -37,6 +37,8 @@ Or use the bundled Fedora podman container (TeX Live + JDT LS + Emacs included):
 make image     # build the image (texexptopng-java) — mvn packages the shaded jar
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + Eclipse JDT LS
+make format    # format the source (rewrites files)
+make check     # the gate: fail if formatting would change a file, rewrite nothing
 ```
 
 All building and dependency downloads happen at `make image` time (in the Dockerfile):
