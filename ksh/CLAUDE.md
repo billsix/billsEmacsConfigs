@@ -8,6 +8,15 @@ C original as a shell script.
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (bash-language-server
 LSP). No dependency on the sibling folders.
 
+## Coding standard
+
+github.com/billsix/runClaudeInContainer `tasks/reference/shell-coding-standard.md`.
+`make format` is the gate: shfmt rewrites the scripts (options in `.editorconfig`), then
+ShellCheck lints them (optional checks in `.shellcheckrc`); it fails if either step
+fails. Error strategy: strict mode, and every failure goes through `die`, which prints
+one line to stderr and exits 1. Every function uses ksh93's `function name {` form so
+its `typeset` variables are local.
+
 ## Status
 
 - **Language:** Ksh (no compile step — the script is the program).
@@ -23,7 +32,8 @@ LSP). No dependency on the sibling folders.
 3. `latex formula.tex` → `formula.dvi`,
 4. `dvipng -D <size> -T tight [-bg ..][-fg ..] -o <output> formula.dvi`.
 
-Non-zero subprocess exit prints "<tool> command failed" and aborts.
+Non-zero subprocess exit prints "<tool> command failed" and exits 1; so do an unknown
+flag and a flag missing its value.
 
 ## Emacs LSP
 
@@ -33,9 +43,10 @@ Non-zero subprocess exit prints "<tool> command failed" and aborts.
 
 ## Build / container workflow
 
-Fedora-45 + podman template. There's no compile: the Dockerfile installs
-bash-language-server (npm) + shfmt + TeX Live and copies `src/texExpToPng` onto `PATH`.
+Fedora-45 + podman template. There's no compile: the Dockerfile installs ShellCheck +
+TeX Live (dnf), shfmt (pinned release binary, `entrypoint/install-shfmt.sh`),
+bash-language-server (npm, pinned) and copies `src/texExpToPng` onto `PATH`.
 `make example` runs the installed script; `make shell` works off the bat.
 
-Targets: `help` (default), `image`, `shell` (formats first), `format` (shfmt),
-`example`, `update-emacs-packages`, `image-export`/`image-import`.
+Targets: `help` (default), `image`, `shell` (formats first), `format` (shfmt +
+ShellCheck), `example`, `update-emacs-packages`, `image-export`/`image-import`.
