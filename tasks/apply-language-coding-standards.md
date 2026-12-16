@@ -1,106 +1,115 @@
 # Apply the new per-language coding standards to the example projects
 
-**Status:** in progress (go-ahead 2026-12-16)
-
-**Priority:** 6
-
-**Difficulty:** 6
-
-**Created:** 2026-12-16 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-12-16 (go-ahead from William Emerison Six <billsix@gmail.com>,
+2026-12-16)
 
 ## What was asked
 
 > Make a task in Bill's Emacs configs, that's blocked until this first task is done, to
 > apply those standards, and backport any new learnings to those guides.
 
-## BLUF
+## What was done
 
-Once each language here has a coding standard, bring every example project in this
-repository up to its standard, and write back into the guides whatever applying them
-taught. Done means each `<lang>/` project conforms, with its own `make format` and build
-green, and each guide records the lessons, with its runCrushInContainer copy updated.
+All 15 example projects without a guide of their own (bash, csharp, go, java, kotlin,
+ksh, nushell, ocaml, racket, ruby, scala, swift, typescript, zig, zsh) were brought up
+to their coding standard from github.com/billsix/runClaudeInContainer
+`tasks/reference/`, one commit per language on branch `apply-language-coding-standards`.
+Each `<lang>/CLAUDE.md` names its guide and states the project's error strategy and
+gate.
 
-## Context
+The pattern was the same in every language:
 
-- The guides live in github.com/billsix/runClaudeInContainer `tasks/reference/` (mounted
-  at `~/.claude/reference/`), with byte-identical copies in
-  github.com/billsix/runCrushInContainer
-  `client/entrypoint/dotfiles/.config/crush/reference/`.
-- The languages: go, scala, kotlin, java, csharp, swift, typescript, ocaml, racket,
-  ruby, zig, and the shells bash, ksh, zsh and nushell. Python, Rust, C, C++ and Haskell
-  already have guides; `tasks/apply-naming-and-scope-rules-per-language.md` covers
-  those.
-- This repository is the maintainer's own, so a whole-project sweep to the standard is
-  welcome.
+- **A formatter and linter, pinned, in the image.** A tool Fedora 45 does not package is
+  installed by a bind-mounted `entrypoint/install-*.sh` at a pinned version (and
+  checksum where upstream publishes one): ocamlformat from opam, RuboCop from gem, the
+  Racket `fmt` package, shfmt, google-java-format 2.0.0, ktlint 1.8.0 and detekt-cli
+  1.23.8, staticcheck/revive/exhaustive, swift-format.
+- **A `make check` beside `make format`**: the same steps without rewriting. Both run
+  every step and fail if any failed, a missing tool included.
+- **The compiler's warnings are errors** where the language has them
+  (`-Xlint:all -Werror` with Error Prone, Kotlin `allWarningsAsErrors`, Scala
+  `-Werror -Wunused:all -Wnonunit-statement -Wshadow:all`, C# `TreatWarningsAsErrors`,
+  …).
+- **Every binding carries its type** where the language allows one, and errors return to
+  `main`, which prints once and exits 1.
+- **Batch targets dropped `-it`**; `shell` keeps it. The `COPY entrypoint/*.sh` lines
+  moved to the end of each Dockerfile, so editing a script rebuilds only those layers.
+- **Dependencies are downloaded into a committed image layer**, not a cache mount, so
+  `make shell` works offline (Maven `~/.m2`, Gradle, `go mod download`, coursier,
+  `Package.resolved` for Swift).
+- **Tests were added only where the guide's default form is cheap:** Go's
+  `Example_dvipngArgs`. The other examples have none (decision 07 below).
 
-## What the guides found in the examples (2026-12-16)
+Commit `fa0ab76` also changed the bare `cd /root/texExpToPng` in four entrypoints
+(csharp, swift, typescript, zig) to `cd … || exit 1` (ShellCheck SC2164).
 
-Found while writing the guides, not yet checked by running each example's gate; each
-guide's section "What the billsEmacsConfigs example does today" has the detail.
+### Verification
 
-- **No real formatter runs in three examples:** `ocaml/` (ocamlformat is not installed
-  and there is no `.ocamlformat`), `racket/` (the `fmt` package is not installed;
-  `racket-langserver` depends on `fixw`, not `fmt`) and `ruby/` (RuboCop is not
-  installed). Their `format.sh` falls back every time. Fedora 45 packages none of
-  ocamlformat, rubocop, steep or shfmt; the guides name opam, gem or a pinned upstream
-  binary.
-- **`swift/`'s `format.sh` skips silently** when swift-format is missing.
-- **`java/`'s `make format` probably fails:** google-java-format 1.24.0 crashes on JDK
-  25\.
-- **`nushell/`'s `nu-check` without `--debug` never fails.**
-- **`go/`:** `gofmt -l` exits 0 on a diff, so the guide uses `gofmt -d`; revive needs
-  `-set_exit_status`. The example exits from helpers rather than returning an error to
-  `main`; so does `zig/`.
-- **`csharp/` targets net8.0 but the image installs dotnet 10.**
-- **`typescript/` has no lockfile.**
-- **Several `format` targets pass `-it`,** which a batch run must not
-  (`shell-and-gate-scripts.md`, "Batch container runs don't take `-it`").
-- **None of the `ocaml/`, `racket/` or `ruby/` `format.sh` scripts propagates a step's
-  failure.**
-- **Not verified online, to check while installing the tools:** `raco review`'s exit
-  status; ocamlformat 0.30.0 as the pin; `dune fmt` against
-  `dune build @fmt --auto-promote`; Fedora 45's dune version (3.21 or later); Typed
-  Racket's `typed/rackunit`; that minitest is bundled with Fedora 45's Ruby; the reason
-  syntax on a RuboCop or ShellCheck suppression.
+Each language's image was rebuilt; `make format` ran twice with no rewrite on the second
+run; `make example` rendered the 712×101 PNG. For the ten languages verified by the
+helper agents, a planted format error or warning was also shown to fail the gate. The
+Markdown files passed the pinned mdformat check.
 
-## Plan
+### What applying the guides found that predated this work
 
-1. Per language, one commit: apply the guide to `<lang>/`, run its `make format` and
-   build, and note here what changed and what was left alone and why.
-2. Where a guide was wrong, unclear or silent, fix it in runClaudeInContainer and its
-   runCrushInContainer copy (a branch in each), citing this task.
-3. Point each `<lang>/CLAUDE.md` at its guide.
+- **The ruby, nushell and zsh images had no `/root/texExpToPng`,** so `make example` ran
+  in `/`. They now create it.
+- **Fedora 45's `java-latest-openjdk-devel` is JDK 27**, not the LTS; and
+  google-java-format 1.24.0, which the image used, crashes on JDK 25, so `make format`
+  had been failing. java now installs `java-25-openjdk-devel` and `maven-openjdk25`.
+- **csharp-ls 0.11.0 did not start** on the image's .NET 10; `DOTNET_ROLL_FORWARD=Major`
+  fixes it, and the project now targets the installed SDK (`global.json`).
+- **No real formatter ran in ocaml, racket or ruby**, and swift's `format.sh` skipped
+  silently without swift-format.
+- **The java example had never been through google-java-format** (both 1.37 and 2.0
+  stack picocli's multi-element `@Option`s).
+- **zsh's README named the bash image**; ocaml's build needed `ocaml-cmdliner-devel`.
+
+### Guide corrections
+
+Written back while applying them, on branch `apply-language-coding-standards`:
+github.com/billsix/runClaudeInContainer commits `9ad3902` (csharp, nushell, ocaml,
+racket, ruby, shell, swift, typescript, zig, and `shell-and-gate-scripts.md`) and
+`f373176` (go, java, kotlin, scala), mirrored byte-identically into
+github.com/billsix/runCrushInContainer; and the `cd <dir> || exit 1` entrypoint rule in
+the personal template, github.com/billsix/dotfiles branch
+`apply-language-coding-standards`.
+
+### Left alone
+
+- **The bare `cd` in the c, cpp, haskell, python and rust entrypoints** (SC2164): those
+  languages are covered by `tasks/apply-naming-and-scope-rules-per-language.md`, not
+  this task.
+- **detekt runs without type resolution**: detekt-cli 1.23.8 is built against Kotlin
+  2.0.21 and the build uses 2.2.20, so its type-resolved rules (`NoNameShadowing`) are
+  off until a detekt for 2.2 ships.
+
+### Incident
+
+Building fifteen images at once filled the 2.7 TB container store to 9 MB free. The
+builds were stopped and re-run one at a time with a 25 GB free-space floor.
 
 ## Decisions
 
-Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-16; the choices below
-were made by the agent at his direction, for him to review here.
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-16; the agent made these
+choices at his direction.
 
-01. **One branch, `apply-language-coding-standards`, and one commit per language**, so
-    each language can be reviewed or reverted alone. Guide fixes go on a branch of the
-    same name in runClaudeInContainer and runCrushInContainer, byte-identical.
+01. **One branch, one commit per language**, so each can be reviewed or reverted alone.
 02. **A tool Fedora does not package is installed pinned, in the image**, by a
-    bind-mounted install script as the template does it: ocamlformat from opam, RuboCop
-    from gem, the Racket `fmt` package from `raco pkg`, shfmt as the repositories
-    already fetch it. An unpinned install would let the gate change under the example,
-    the failure geometricalgebra hit with `ty`.
-03. **A gate that cannot run its tool fails**, instead of falling back or skipping, and
-    every `format.sh` that chains steps reports them all and fails if any failed
-    (`status=0; … || status=1; exit $status`).
-04. **Batch `make` targets drop `-it`** (format, example, build); `shell` keeps it.
-05. **The version mismatches are fixed in the example, not worked around:** csharp
-    targets the .NET the image installs; java uses a google-java-format release that
-    runs on the image's JDK; typescript gets a lockfile.
-06. **Error handling follows each guide:** Go and Zig return errors to `main` instead of
-    exiting from helpers.
-07. **Tests are added only where the guide's default test form is cheap in the example**
-    (Go `Example` functions, Rust-style inline blocks where the language has them); none
-    of the examples has tests today, and the request was to apply the standard, not to
-    build a test suite.
-08. **Each `<lang>/CLAUDE.md` names its guide** by its
-    github.com/billsix/runClaudeInContainer path.
-09. **Verification per language:** the image rebuilt, `make format` green and
-    idempotent, `make example` rendering a PNG.
-10. **The work is split across three helper agents** (five languages each, run in
-    parallel), because each language needs its own image build; the agent that started
-    this task reviews and commits each language's diff.
+    bind-mounted install script; an unpinned install would let the gate change under the
+    example (geometricalgebra's `ty` failure).
+03. **A gate that cannot run its tool fails**, and every chained `format.sh` reports all
+    steps and fails if any failed.
+04. **Batch `make` targets drop `-it`**; `shell` keeps it.
+05. **Version mismatches are fixed in the example, not worked around** (csharp's target
+    framework, java's formatter and JDK, typescript's lockfile).
+06. **Error handling follows each guide**: helpers return errors to `main`.
+07. **Tests only where the guide's default form is cheap**; the request was to apply the
+    standard, not to build test suites.
+08. **Each `<lang>/CLAUDE.md` names its guide.**
+09. **Verification per language:** rebuilt image, `make format` green and idempotent,
+    `make example` renders the PNG.
+10. **The work was split across three helper agents**, five languages each; the agent
+    that started the task reviewed and committed every language. The java/kotlin/scala/
+    go/bash agent stalled before reporting, so its five languages were verified by the
+    main agent.
