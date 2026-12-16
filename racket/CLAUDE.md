@@ -8,12 +8,20 @@ C original (the Lisp of the collection).
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (racket-langserver).
 No dependency on the sibling folders.
 
+**Coding standard:** github.com/billsix/runClaudeInContainer
+`tasks/reference/racket-coding-standard.md`. Read it before changing the Racket.
+
 ## Status
 
-- **Language:** Racket (Fedora `racket`), compiled to a launcher with `raco exe`.
-- **Deps:** standard library only (`racket/cmdline`, `racket/system`). Runtime shells
-  out to **`latex`** and **`dvipng`** (TeX Live).
-- Source: `src/texExpToPng.rkt`. Binary `texExpToPng`.
+- **Language:** Typed Racket (`#lang typed/racket/base`; Fedora `racket`, 9.3), compiled
+  to a launcher with `raco exe`, which runs the `main` submodule.
+- **Deps:** the Racket distribution only (`racket/cmdline`, `racket/system`,
+  `racket/file`, `typed/rackunit`). Runtime shells out to **`latex`** and **`dvipng`**
+  (TeX Live).
+- Source: `src/texExpToPng.rkt`. Binary `texExpToPng`. Its `test` submodules sit beside
+  the functions they check (`raco test`).
+- Gate tools, not in Fedora: `raco fmt` (the `fmt` package, width 102) and `raco review`
+  (the `review` package), pinned by commit in `entrypoint/install-racket-gate-tools.sh`.
 
 ## How it works
 
@@ -24,7 +32,10 @@ No dependency on the sibling folders.
 3. `latex formula.tex` → `formula.dvi`,
 4. `dvipng -D <size> -T tight [-bg ..][-fg ..] -o <output> formula.dvi`.
 
-`system*` returning `#f` (non-zero exit) prints "<tool> command failed" and aborts.
+**Errors:** `raise-user-error`. `run` raises one when a program is missing or exits
+non-zero ("<tool> command failed"), as does the flag validation; the `main` submodule
+catches `exn:fail:user` and `exn:fail:filesystem`, prints the message to stderr and
+exits 1. Only `main` calls `exit`.
 
 ## Emacs LSP
 
@@ -36,9 +47,11 @@ No dependency on the sibling folders.
 ## Build / container workflow
 
 Fedora-45 + podman template. **All building + package installs happen in the
-Dockerfile:** after `racket` + TeX Live it `raco pkg install`s racket-langserver, then
-COPYs `src/` and `raco exe` compiles the launcher to `/usr/local/bin`. So `make example`
-runs the prebuilt binary, and `make shell` works off the bat.
+Dockerfile:** after `racket` + TeX Live it `raco pkg install`s racket-langserver and the
+pinned gate tools, then COPYs `src/`, runs `raco test` and `raco exe` compiles the
+launcher to `/usr/local/bin`. So `make example` runs the prebuilt binary, and
+`make shell` works off the bat.
 
-Targets: `help` (default), `image`, `shell` (formats first), `format` (raco fmt /
-`raco expand` check), `example`, `update-emacs-packages`, `image-export`/`image-import`.
+Targets: `help` (default), `image`, `shell` (formats first), `format` (`raco fmt -i`,
+then a `raco fmt` diff check, `raco review`, `raco make`, `raco test`; fails if any step
+fails), `example`, `update-emacs-packages`, `image-export`/`image-import`.
