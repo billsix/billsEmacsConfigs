@@ -36,6 +36,7 @@ Or use the bundled Fedora podman container (Swift toolchain + TeX Live + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-swift) — swift builds the binary
+make format    # swift format + lint, SwiftLint, then swift build
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + sourcekit-lsp
 ```
