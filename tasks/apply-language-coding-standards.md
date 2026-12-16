@@ -1,16 +1,8 @@
 # Apply the new per-language coding standards to the example projects
 
-**Status:** blocked
+**Status:** proposed — ready to start (the guides exist since 2026-12-16)
 
-**Blocked on:** github.com/billsix/runClaudeInContainer
-`tasks/coding-standards-for-the-remaining-languages.md` being done (a coding standard
-for each language here that had none).
-
-**Recheck:** in a runClaudeInContainer session,
-`ls ~/.claude/reference/ | grep -c coding-standard` shows the new guides, and that task
-is under `tasks/archive/` in runClaudeInContainer.
-
-**Priority:** 8 (blocked)
+**Priority:** 6
 
 **Difficulty:** 6
 
@@ -40,6 +32,36 @@ green, and each guide records the lessons, with its runCrushInContainer copy upd
   those.
 - This repository is the maintainer's own, so a whole-project sweep to the standard is
   welcome.
+
+## What the guides found in the examples (2026-12-16)
+
+Found while writing the guides, not yet checked by running each example's gate; each
+guide's section "What the billsEmacsConfigs example does today" has the detail.
+
+- **No real formatter runs in three examples:** `ocaml/` (ocamlformat is not installed
+  and there is no `.ocamlformat`), `racket/` (the `fmt` package is not installed;
+  `racket-langserver` depends on `fixw`, not `fmt`) and `ruby/` (RuboCop is not
+  installed). Their `format.sh` falls back every time. Fedora 45 packages none of
+  ocamlformat, rubocop, steep or shfmt; the guides name opam, gem or a pinned upstream
+  binary.
+- **`swift/`'s `format.sh` skips silently** when swift-format is missing.
+- **`java/`'s `make format` probably fails:** google-java-format 1.24.0 crashes on JDK
+  25\.
+- **`nushell/`'s `nu-check` without `--debug` never fails.**
+- **`go/`:** `gofmt -l` exits 0 on a diff, so the guide uses `gofmt -d`; revive needs
+  `-set_exit_status`. The example exits from helpers rather than returning an error to
+  `main`; so does `zig/`.
+- **`csharp/` targets net8.0 but the image installs dotnet 10.**
+- **`typescript/` has no lockfile.**
+- **Several `format` targets pass `-it`,** which a batch run must not
+  (`shell-and-gate-scripts.md`, "Batch container runs don't take `-it`").
+- **None of the `ocaml/`, `racket/` or `ruby/` `format.sh` scripts propagates a step's
+  failure.**
+- **Not verified online, to check while installing the tools:** `raco review`'s exit
+  status; ocamlformat 0.30.0 as the pin; `dune fmt` against
+  `dune build @fmt --auto-promote`; Fedora 45's dune version (3.21 or later); Typed
+  Racket's `typed/rackunit`; that minitest is bundled with Fedora 45's Ruby; the reason
+  syntax on a RuboCop or ShellCheck suppression.
 
 ## Plan
 
