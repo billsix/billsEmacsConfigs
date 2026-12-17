@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Render a LaTeX/TeX math expression to a PNG (TypeScript port of texExpToPng).",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "bin": {
     "texExpToPng": "dist/main.js"
   },
@@ -11,11 +11,14 @@
     "build": "tsc"
   },
   "dependencies": {
-    "commander": "^12.1.0"
+    "commander": "12.1.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.6.0",
-    "prettier": "^3.3.0"
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
   }
 }

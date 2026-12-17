@@ -27,7 +27,7 @@ Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 A scala-cli project (Scala 3); CLI built with [`scopt`](https://github.com/scopt/scopt).
 
 ```sh
-scala-cli run src/texExpToPng.scala -- --exp "E = 5" --size 800 --output out.png
+scala-cli run src -- --exp "E = 5" --size 800 --output out.png
 ```
 
 Or use the bundled Fedora podman container (TeX Live + scala-cli + Metals + Emacs):
@@ -36,10 +36,12 @@ Or use the bundled Fedora podman container (TeX Live + scala-cli + Metals + Emac
 make image     # build the image (texexptopng-scala) — scala-cli packages a jar
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + Metals
+make format    # format the source (rewrites files)
+make check     # the gate: fail if formatting would change a file, rewrite nothing
 ```
 
 All building and dependency downloads happen at `make image` time (in the Dockerfile):
-`scala-cli package` pulls Scala 3.5.2 + `scopt` from Maven Central and builds a fat jar
+`scala-cli package` pulls Scala 3.10.1 + `scopt` from Maven Central and builds a fat jar
 (run on Fedora's stock JVM) — so `make example`/`make shell` do no runtime downloads.
 
 ## License

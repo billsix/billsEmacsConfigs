@@ -24,7 +24,11 @@ clones of `c/` adapted per language.
   a deliberate divergence from the template's "CONTAINER_NAME matches dir" guidance — a
   bare `c` image name is too generic.)
 - **Make targets** mirror the template: `help` (default), `image`, `shell`, `format`,
-  `example`, `update-emacs-packages`, `image-export`/`image-import`.
+  `example`, `update-emacs-packages`, `image-export`/`image-import`; bash, go, java,
+  kotlin and scala add `check` (the format gate without rewriting).
+- **Coding standard:** each `<lang>/CLAUDE.md` names its guide in
+  github.com/billsix/runClaudeInContainer `tasks/reference/`, and states the project's
+  error strategy and gate.
 - **`make example`** renders the same sample as the C original — `$$ E = 5 + m*c^2 $$` @
   800 DPI → `./output/` — proving the port works E2E.
 

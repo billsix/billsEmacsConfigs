@@ -1,0 +1,4 @@
+# shfmt reads its options here; format.sh passes no printer flags.
+[[shell]]
+indent_style = space
+indent_size = 4

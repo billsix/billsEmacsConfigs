@@ -13,12 +13,14 @@ dependencies {
     implementation("com.github.ajalt.clikt:clikt:4.4.0")
 }
 
-// The image installs JDK 25 (java-25-openjdk-devel); pin the bytecode target to
-// 21 (which Kotlin supports and which runs fine on JDK 25) so Kotlin/Java
-// targets agree.
+// The image installs JDK 25 (java-25-openjdk-devel); the bytecode target is 21
+// (which Kotlin supports and which runs on JDK 25) for both Kotlin and Java.
+// Compiler warnings, including K2's extra checks, are errors.
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
+        allWarningsAsErrors.set(true)
+        extraWarnings.set(true)
     }
 }
 
@@ -28,6 +30,6 @@ java {
 }
 
 application {
-    mainClass.set("MainKt")
+    mainClass.set("TexExpToPngKt")
     applicationName = "texexptopng"
 }

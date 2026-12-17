@@ -112,8 +112,8 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format/check the Racket code (raco fmt)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format (raco fmt), lint (raco review), type-check and compile (raco make), test (raco test)
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -121,7 +121,7 @@ format: image ## Format/check the Racket code (raco fmt)
 
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt binary)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 

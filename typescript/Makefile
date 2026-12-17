@@ -24,6 +24,8 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 SOURCE_FILES_TO_MOUNT = \
      -v ./package.json:/root/texExpToPng/package.json:Z \
      -v ./tsconfig.json:/root/texExpToPng/tsconfig.json:Z \
+     -v ./package-lock.json:/root/texExpToPng/package-lock.json:Z \
+     -v ./eslint.config.js:/root/texExpToPng/eslint.config.js:Z \
      -v ./src:/root/texExpToPng/src:Z \
 
 SHELL_SCRIPTS_TO_MOUNT = \
@@ -114,8 +116,8 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format the TypeScript code with prettier
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format the TypeScript code with prettier, then type-check and lint it
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -123,7 +125,7 @@ format: image ## Format the TypeScript code with prettier
 
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt dist)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 

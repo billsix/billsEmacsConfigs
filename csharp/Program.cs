@@ -1,75 +1,88 @@
 // Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
-// C# port of the C texExpToPng CLI.
+//
+// Error strategy: `Run` throws `ToolFailedException`; `Execute` reports it and maps it
+// to exit status 1.
 using System.Diagnostics;
+using System.Globalization;
 using CommandLine;
 
-internal class Program
+internal static class Program
 {
-    private const string Template =
-        "\\documentclass{standalone}\n"
-        + "\\usepackage{amsmath}\n"
-        + "\\begin{document}\n"
-        + "%EXPR%\n"
-        + "\\end{document}\n";
+    private const string Template = """
+        \documentclass{standalone}
+        \usepackage{amsmath}
+        \begin{document}
+        %EXPR%
+        \end{document}
+
+        """;
 
     private static int Main(string[] args) =>
         Parser.Default.ParseArguments<Options>(args).MapResult(Execute, _ => 1);
 
-    private static int Execute(Options o)
+    private static int Execute(Options options)
     {
-        string? expr = o.Exp;
-        if (string.IsNullOrEmpty(expr) && string.IsNullOrEmpty(o.File))
+        if (string.IsNullOrEmpty(options.Exp) && string.IsNullOrEmpty(options.File))
         {
             Console.Error.WriteLine("one of --exp/-e or --file/-f is required");
             return 1;
         }
-        if (!string.IsNullOrEmpty(o.File))
+        // The expression: the contents of --file when given, else the --exp text.
+        string expression = string.IsNullOrEmpty(options.File)
+            ? options.Exp ?? ""
+            : File.ReadAllText(options.File);
+        File.WriteAllText(
+            "formula.tex",
+            Template.Replace("%EXPR%", expression, StringComparison.Ordinal));
+
+        try
         {
-            expr = File.ReadAllText(o.File);
+            Run("latex", ["formula.tex"]);
+            Run("dvipng", DvipngArguments(options));
+        }
+        catch (ToolFailedException failure)
+        {
+            Console.Error.WriteLine(failure.Message);
+            return 1;
         }
 
-        File.WriteAllText("formula.tex", Template.Replace("%EXPR%", expr));
-
-        Run("latex", "formula.tex");
-
-        var dvipng = new List<string> { "-D", o.Size.ToString(), "-T", "tight" };
-        if (!string.IsNullOrEmpty(o.Bg))
-        {
-            dvipng.Add("-bg");
-            dvipng.Add(o.Bg);
-        }
-        if (!string.IsNullOrEmpty(o.Fg))
-        {
-            dvipng.Add("-fg");
-            dvipng.Add(o.Fg);
-        }
-        dvipng.AddRange(new[] { "-o", o.Output, "formula.dvi" });
-        Run("dvipng", dvipng.ToArray());
-
-        Console.WriteLine($"PNG successfully created at {o.Output}");
+        Console.WriteLine($"PNG successfully created at {options.Output}");
         return 0;
-    }
 
-    // Run file+args; stderr is inherited. Exits with status 1 on failure
-    // (mirrors the C original).
-    private static void Run(string file, params string[] args)
-    {
-        var psi = new ProcessStartInfo(file);
-        foreach (var a in args)
+        static string[] DvipngArguments(Options options) =>
+        [
+            "-D",
+            options.Size.ToString(CultureInfo.InvariantCulture),
+            "-T",
+            "tight",
+            .. string.IsNullOrEmpty(options.Bg) ? Array.Empty<string>() : ["-bg", options.Bg],
+            .. string.IsNullOrEmpty(options.Fg) ? Array.Empty<string>() : ["-fg", options.Fg],
+            "-o",
+            options.Output,
+            "formula.dvi",
+        ];
+
+        // Runs `file` with `arguments` and waits for it; stderr is inherited. Throws
+        // ToolFailedException when it exits with a non-zero status.
+        static void Run(string file, string[] arguments)
         {
-            psi.ArgumentList.Add(a);
-        }
-        using var p = Process.Start(psi)!;
-        p.WaitForExit();
-        if (p.ExitCode != 0)
-        {
-            Console.Error.WriteLine($"{file} command failed");
-            Environment.Exit(1);
+            ProcessStartInfo startInfo = new(file, arguments);
+            // Start returns null only when UseShellExecute reuses a process; it is false.
+            using Process process = Process.Start(startInfo)!;
+            process.WaitForExit();
+            if (process.ExitCode != 0)
+            {
+                throw new ToolFailedException($"{file} command failed");
+            }
         }
     }
 }
 
-internal class Options
+/// <summary>A tool the program shells out to exited with a non-zero status.</summary>
+internal sealed class ToolFailedException(string message) : Exception(message);
+
+/// <summary>The command-line options; CommandLineParser fills them by reflection.</summary>
+internal sealed class Options
 {
     [Option('e', "exp", HelpText = "LaTeX expression to render")]
     public string? Exp { get; set; }

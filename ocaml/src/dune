@@ -1,4 +1,20 @@
+; The logic is a library so its inline expect tests run; main.ml is the thin
+; command-line front end.
+
+(library
+ (name texexptopng)
+ (modules texexptopng)
+ (libraries unix)
+ ; warning 70 (missing-mli) is off only for the test runner dune generates,
+ ; which has no interface file to give.
+ (inline_tests
+  (executable
+   (flags
+    (:standard -w -70))))
+ (preprocess
+  (pps ppx_expect)))
+
 (executable
  (name main)
- (modes byte_complete)
- (libraries unix cmdliner))
+ (modules main)
+ (libraries texexptopng unix cmdliner))

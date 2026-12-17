@@ -2,11 +2,6 @@ FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
-COPY entrypoint/format.sh /usr/local/bin
-COPY entrypoint/shell.sh /usr/local/bin
-COPY entrypoint/entrypoint.sh /
-
-
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
@@ -37,8 +32,14 @@ RUN mkdir -p /opt/nushell && \
 
 # "Build" stage: the CLI is a Nushell script, so just install it on PATH. No
 # compile, no third-party deps to download.
+# entrypoint.sh renders in /root/texExpToPng, made here.
 COPY src/texExpToPng.nu /usr/local/bin/texExpToPng
-RUN chmod +x /usr/local/bin/texExpToPng
+RUN chmod +x /usr/local/bin/texExpToPng && \
+    mkdir -p /root/texExpToPng
 
+# The container's scripts last, so editing one rebuilds no other layer. The
+# Makefile bind-mounts format.sh and shell.sh over these copies.
+COPY entrypoint/format.sh entrypoint/shell.sh /usr/local/bin/
+COPY entrypoint/entrypoint.sh /
 
 ENTRYPOINT ["/entrypoint.sh"]

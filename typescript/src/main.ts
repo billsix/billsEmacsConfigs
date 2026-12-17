@@ -1,56 +1,101 @@
 #!/usr/bin/env node
-/** Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
- *  TypeScript port of the C texExpToPng CLI. */
-import { spawnSync } from "node:child_process";
+/**
+ * Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
+ *
+ * Error strategy: a helper throws `ToolFailedError`; `main` reports it and sets the
+ * exit status to 1.
+ */
+import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { Command } from "commander";
 
-const TEMPLATE = `\\documentclass{standalone}
+/** The parsed command line; commander leaves an absent option `undefined`. */
+interface Options {
+  exp?: string;
+  file?: string;
+  size: string;
+  output: string;
+  bg?: string;
+  fg?: string;
+}
+
+/** A tool the program shells out to exited with a non-zero status. */
+class ToolFailedError extends Error {}
+
+const TEMPLATE: string = `\\documentclass{standalone}
 \\usepackage{amsmath}
 \\begin{document}
 %EXPR%
 \\end{document}
 `;
 
-/** Run cmd+args; on failure print the tool's stderr and abort (as the C original). */
-function run(cmd: string, args: string[]): void {
-  const result = spawnSync(cmd, args, { encoding: "utf8" });
+/**
+ * Runs `command` with `args` and waits for it.
+ *
+ * @param command The program to run, found on PATH.
+ * @param args Its arguments, passed without shell quoting.
+ * @throws ToolFailedError when it exits with a non-zero status; the message carries
+ *   the tool's stderr.
+ */
+function run(command: string, args: string[]): void {
+  const result: SpawnSyncReturns<string> = spawnSync(command, args, {
+    encoding: "utf8",
+  });
   if (result.status !== 0) {
-    process.stderr.write(`${cmd} command failed\n`);
-    if (result.stderr) process.stderr.write(result.stderr + "\n");
-    process.exit(1);
+    throw new ToolFailedError(`${command} command failed\n${result.stderr}`);
   }
 }
 
-const program = new Command();
-program
-  .option("-e, --exp <expr>", "LaTeX expression to render")
-  .option("-f, --file <path>", "file containing the LaTeX expression")
-  .requiredOption("-s, --size <dpi>", "DPI size for output")
-  .requiredOption("-o, --output <path>", "output PNG filename")
-  .option("-b, --bg <color>", 'dvipng background color, e.g. "Transparent"')
-  .option("-g, --fg <color>", 'dvipng foreground color, e.g. "rgb 1.0 1.0 1.0"')
-  .parse();
+/** Parses the command line, renders the PNG, and sets the exit status. */
+function main(): void {
+  const options: Options = new Command()
+    .option("-e, --exp <expr>", "LaTeX expression to render")
+    .option("-f, --file <path>", "file containing the LaTeX expression")
+    .requiredOption("-s, --size <dpi>", "DPI size for output")
+    .requiredOption("-o, --output <path>", "output PNG filename")
+    .option("-b, --bg <color>", 'dvipng background color, e.g. "Transparent"')
+    .option(
+      "-g, --fg <color>",
+      'dvipng foreground color, e.g. "rgb 1.0 1.0 1.0"',
+    )
+    .parse()
+    .opts<Options>();
 
-const opts = program.opts();
+  // The expression: the contents of --file when given, else the --exp text.
+  const expression: string | undefined =
+    options.file === undefined
+      ? options.exp
+      : readFileSync(options.file, "utf8");
+  if (expression === undefined) {
+    process.stderr.write("one of --exp/-e or --file/-f is required\n");
+    process.exitCode = 1;
+    return;
+  }
+  writeFileSync("formula.tex", TEMPLATE.replace("%EXPR%", expression));
 
-let expression: string | undefined = opts.exp;
-if (!expression && !opts.file) {
-  process.stderr.write("one of --exp/-e or --file/-f is required\n");
-  process.exit(1);
+  try {
+    run("latex", ["formula.tex"]);
+    run("dvipng", [
+      "-D",
+      options.size,
+      "-T",
+      "tight",
+      ...(options.bg === undefined ? [] : ["-bg", options.bg]),
+      ...(options.fg === undefined ? [] : ["-fg", options.fg]),
+      "-o",
+      options.output,
+      "formula.dvi",
+    ]);
+  } catch (error: unknown) {
+    if (!(error instanceof ToolFailedError)) {
+      throw error;
+    }
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = 1;
+    return;
+  }
+
+  process.stdout.write(`PNG successfully created at ${options.output}\n`);
 }
-if (opts.file) {
-  expression = readFileSync(opts.file, "utf8");
-}
 
-writeFileSync("formula.tex", TEMPLATE.replace("%EXPR%", expression!));
-
-run("latex", ["formula.tex"]);
-
-const dvipng = ["-D", String(opts.size), "-T", "tight"];
-if (opts.bg) dvipng.push("-bg", opts.bg);
-if (opts.fg) dvipng.push("-fg", opts.fg);
-dvipng.push("-o", opts.output, "formula.dvi");
-run("dvipng", dvipng);
-
-process.stdout.write(`PNG successfully created at ${opts.output}\n`);
+main();

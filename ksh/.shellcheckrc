@@ -1,0 +1,6 @@
+# Optional ShellCheck checks that carry house rules (shell-coding-standard.md).
+enable=add-default-case
+enable=check-extra-masked-returns
+enable=check-set-e-suppressed
+enable=require-double-brackets
+enable=deprecate-which

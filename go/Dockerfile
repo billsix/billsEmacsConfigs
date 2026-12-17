@@ -2,11 +2,6 @@ FROM registry.fedoraproject.org/fedora:45
 
 ARG USE_EMACS=0
 
-COPY entrypoint/format.sh /usr/local/bin
-COPY entrypoint/shell.sh /usr/local/bin
-COPY entrypoint/entrypoint.sh /
-
-
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
@@ -34,16 +29,27 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
     GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@latest
 
-# Build stage: download deps (pflag) + build the binary — all package downloads
-# happen here, at image-build time, into the image's module cache so gopls works
-# offline in the shell. Manifest COPY'd before source for layer caching.
-COPY go.mod /root/texExpToPng/go.mod
-COPY main.go /root/texExpToPng/main.go
-RUN --mount=type=cache,target=/root/.cache/go-build \
+# Lint tools `make format` runs, pinned (Fedora 45 packages none of them).
+RUN --mount=type=bind,source=entrypoint/install-go-tools.sh,target=/usr/local/bin/install-go-tools.sh \
+    --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
+    install-go-tools.sh
+
+# Build stage: download the module's dependencies (pflag) into the image's module
+# cache, a committed layer, so gopls, go vet and go test work offline; then build
+# the binary. The manifests are copied before the source for layer caching.
+COPY go.mod go.sum /root/texExpToPng/
+RUN cd /root/texExpToPng && \
+    go mod download
+COPY main.go main_test.go /root/texExpToPng/
+RUN --mount=type=cache,target=/root/.cache/go-build \
     cd /root/texExpToPng && \
-    go mod tidy && \
     go build -o /usr/local/bin/texExpToPng .
 
+
+# The often-edited scripts go last, so a change to one rebuilds only these layers.
+COPY entrypoint/format.sh /usr/local/bin
+COPY entrypoint/shell.sh /usr/local/bin
+COPY entrypoint/entrypoint.sh /
 
 ENTRYPOINT ["/entrypoint.sh"]

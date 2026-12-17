@@ -12,7 +12,6 @@ eln-cache/
 
 # swift
 .build/
-Package.resolved
 formula.*
 
 # exported OCI image tars (make image-export) — large, never commit

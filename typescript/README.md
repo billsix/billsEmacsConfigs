@@ -28,21 +28,23 @@ A Node/TypeScript project; CLI built with
 [`commander`](https://github.com/tj/commander.js).
 
 ```sh
-npm install && npm run build
+npm ci --ignore-scripts && npm run build
 node dist/main.js --exp "E = 5" --size 800 --output out.png
 ```
 
 Or use the bundled Fedora podman container (TeX Live + ts-language-server + Emacs):
 
 ```sh
-make image     # build the image (texexptopng-typescript) — npm install + tsc
+make image     # build the image (texexptopng-typescript) — npm ci + tsc
+make format    # prettier, then tsc --noEmit and ESLint
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + typescript-language-server LSP
 ```
 
 All building and dependency downloads happen at `make image` time (in the Dockerfile):
-`npm install` pulls `commander`/`typescript`/`prettier` and `tsc` compiles to `dist/` —
-so `make example`/`make shell` do no runtime downloads.
+`npm ci --ignore-scripts` installs the locked `commander`, `typescript`, `prettier` and
+`eslint` set and `tsc` compiles to `dist/`, so `make example`/`make shell` do no runtime
+downloads.
 
 ## License
 

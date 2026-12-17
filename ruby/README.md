@@ -24,17 +24,18 @@ Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 
 ## Build
 
-There is no build — `src/texExpToPng.rb` is a Ruby script (CLI via stdlib
+There is no build — `src/tex_exp_to_png.rb` is a Ruby script (CLI via stdlib
 `OptionParser`). Run it directly:
 
 ```sh
-ruby src/texExpToPng.rb --exp "E = 5" --size 800 --output out.png
+ruby src/tex_exp_to_png.rb --exp "E = 5" --size 800 --output out.png
 ```
 
 Or use the bundled Fedora podman container (TeX Live + ruby-lsp + Emacs):
 
 ```sh
 make image     # build the image (texexptopng-ruby) — installs ruby-lsp
+make format    # rubocop -a, steep check, ruby -wc, the minitest files
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + ruby-lsp
 ```

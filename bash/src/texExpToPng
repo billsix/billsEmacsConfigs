@@ -1,40 +1,76 @@
 #!/usr/bin/env bash
 # Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
-# Bash port of the C texExpToPng CLI.
 set -euo pipefail
+shopt -s inherit_errexit
 
-expression=""
-file=""
-size=""
-output=""
-bg=""
-fg=""
-
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        -e | --exp) expression="$2"; shift 2 ;;
-        -f | --file) file="$2"; shift 2 ;;
-        -s | --size) size="$2"; shift 2 ;;
-        -o | --output) output="$2"; shift 2 ;;
-        -b | --bg) bg="$2"; shift 2 ;;
-        -g | --fg) fg="$2"; shift 2 ;;
-        *) echo "unknown option: $1" >&2; exit 1 ;;
-    esac
-done
-
-if [[ -z "$expression" && -z "$file" ]]; then
-    echo "one of --exp/-e or --file/-f is required" >&2
+# Print a message to stderr and exit with status 1.
+# Arguments: the message.
+die() {
+    echo "$1" >&2
     exit 1
-fi
-if [[ -z "$size" || -z "$output" ]]; then
-    echo "--size and --output are required" >&2
-    exit 1
-fi
-if [[ -n "$file" ]]; then
-    expression="$(cat "$file")"
-fi
+}
 
-cat > formula.tex <<EOF
+# Exit with a usage message unless the option in $1 has a value after it.
+# Arguments: the remaining command line, starting at the option.
+require_value() {
+    if (($# < 2)); then
+        die "$1 needs a value"
+    fi
+}
+
+# Parse the options, write formula.tex, run latex on it, then dvipng.
+# Arguments: the command line (see README.md).
+# Outputs: the tools' messages; on success, the path of the PNG.
+# Returns: 0 on success; exits 1 on a usage error or a failed tool.
+main() {
+    local expression=""
+    local file=""
+    local size=""
+    local output=""
+    local bg=""
+    local fg=""
+    while (($# > 0)); do
+        case "$1" in
+        -e | --exp)
+            require_value "$@"
+            expression="$2"
+            ;;
+        -f | --file)
+            require_value "$@"
+            file="$2"
+            ;;
+        -s | --size)
+            require_value "$@"
+            size="$2"
+            ;;
+        -o | --output)
+            require_value "$@"
+            output="$2"
+            ;;
+        -b | --bg)
+            require_value "$@"
+            bg="$2"
+            ;;
+        -g | --fg)
+            require_value "$@"
+            fg="$2"
+            ;;
+        *) die "unknown option: $1" ;;
+        esac
+        shift 2
+    done
+
+    if [[ -z "$expression" && -z "$file" ]]; then
+        die "one of --exp/-e or --file/-f is required"
+    fi
+    if [[ -z "$size" || -z "$output" ]]; then
+        die "--size and --output are required"
+    fi
+    if [[ -n "$file" ]]; then
+        expression="$(<"$file")"
+    fi
+
+    cat >formula.tex <<EOF
 \documentclass{standalone}
 \usepackage{amsmath}
 \begin{document}
@@ -42,19 +78,25 @@ $expression
 \end{document}
 EOF
 
-if ! latex formula.tex; then
-    echo "latex command failed" >&2
-    exit 1
+    if ! latex formula.tex; then
+        die "latex command failed"
+    fi
+
+    local -a dvipng_args=(-D "$size" -T tight)
+    if [[ -n "$bg" ]]; then
+        dvipng_args+=(-bg "$bg")
+    fi
+    if [[ -n "$fg" ]]; then
+        dvipng_args+=(-fg "$fg")
+    fi
+    dvipng_args+=(-o "$output" formula.dvi)
+    if ! dvipng "${dvipng_args[@]}"; then
+        die "dvipng command failed"
+    fi
+
+    echo "PNG successfully created at $output"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
 fi
-
-dvipng_args=(-D "$size" -T tight)
-[[ -n "$bg" ]] && dvipng_args+=(-bg "$bg")
-[[ -n "$fg" ]] && dvipng_args+=(-fg "$fg")
-dvipng_args+=(-o "$output" formula.dvi)
-
-if ! dvipng "${dvipng_args[@]}"; then
-    echo "dvipng command failed" >&2
-    exit 1
-fi
-
-echo "PNG successfully created at $output"

@@ -1,40 +1,89 @@
 #!/usr/bin/env ksh
 # Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
-# ksh-shell port of the C texExpToPng CLI.
+#
+# Errors: every failure prints one line to stderr and exits 1, through `die`.
 set -euo pipefail
 
-expression=""
-file=""
-size=""
-output=""
-bg=""
-fg=""
-
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        -e | --exp) expression="$2"; shift 2 ;;
-        -f | --file) file="$2"; shift 2 ;;
-        -s | --size) size="$2"; shift 2 ;;
-        -o | --output) output="$2"; shift 2 ;;
-        -b | --bg) bg="$2"; shift 2 ;;
-        -g | --fg) fg="$2"; shift 2 ;;
-        *) echo "unknown option: $1" >&2; exit 1 ;;
-    esac
-done
-
-if [[ -z "$expression" && -z "$file" ]]; then
-    echo "one of --exp/-e or --file/-f is required" >&2
+# Print a message to stderr and exit 1.
+# Arguments: the message.
+function die {
+    echo "$1" >&2
     exit 1
-fi
-if [[ -z "$size" || -z "$output" ]]; then
-    echo "--size and --output are required" >&2
-    exit 1
-fi
-if [[ -n "$file" ]]; then
-    expression="$(cat "$file")"
-fi
+}
 
-cat > formula.tex <<EOF
+# Stop with a usage message unless a flag still has its value.
+# Arguments: the count of remaining arguments, the flag.
+function require_value {
+    if (($1 < 2)); then
+        die "$2 needs a value"
+    fi
+}
+
+# Run a command; on a non-zero exit, report "<tool> command failed" and exit 1.
+# Arguments: the command and its arguments.
+function run_tool {
+    if ! "$@"; then
+        die "$1 command failed"
+    fi
+}
+
+function main {
+    typeset expression=""
+    typeset file=""
+    typeset size=""
+    typeset output=""
+    typeset bg=""
+    typeset fg=""
+
+    while (($# > 0)); do
+        case "$1" in
+        -e | --exp)
+            require_value $# "$1"
+            expression="$2"
+            shift 2
+            ;;
+        -f | --file)
+            require_value $# "$1"
+            file="$2"
+            shift 2
+            ;;
+        -s | --size)
+            require_value $# "$1"
+            size="$2"
+            shift 2
+            ;;
+        -o | --output)
+            require_value $# "$1"
+            output="$2"
+            shift 2
+            ;;
+        -b | --bg)
+            require_value $# "$1"
+            bg="$2"
+            shift 2
+            ;;
+        -g | --fg)
+            require_value $# "$1"
+            fg="$2"
+            shift 2
+            ;;
+        *)
+            die "unknown option: $1"
+            ;;
+        esac
+    done
+
+    if [[ -z "$expression" && -z "$file" ]]; then
+        die "one of --exp/-e or --file/-f is required"
+    fi
+    if [[ -z "$size" || -z "$output" ]]; then
+        die "--size and --output are required"
+    fi
+    if [[ -n "$file" ]]; then
+        expression="$(<"$file")"
+    fi
+
+    cat >formula.tex <<EOF
 \documentclass{standalone}
 \usepackage{amsmath}
 \begin{document}
@@ -42,19 +91,22 @@ $expression
 \end{document}
 EOF
 
-if ! latex formula.tex; then
-    echo "latex command failed" >&2
-    exit 1
-fi
+    run_tool latex formula.tex
 
-dvipng_args=(-D "$size" -T tight)
-[[ -n "$bg" ]] && dvipng_args+=(-bg "$bg")
-[[ -n "$fg" ]] && dvipng_args+=(-fg "$fg")
-dvipng_args+=(-o "$output" formula.dvi)
+    typeset -a dvipng_args=(
+        -D "$size"
+        -T tight
+    )
+    if [[ -n "$bg" ]]; then
+        dvipng_args+=(-bg "$bg")
+    fi
+    if [[ -n "$fg" ]]; then
+        dvipng_args+=(-fg "$fg")
+    fi
+    dvipng_args+=(-o "$output" formula.dvi)
+    run_tool dvipng "${dvipng_args[@]}"
 
-if ! dvipng "${dvipng_args[@]}"; then
-    echo "dvipng command failed" >&2
-    exit 1
-fi
+    echo "PNG successfully created at $output"
+}
 
-echo "PNG successfully created at $output"
+main "$@"

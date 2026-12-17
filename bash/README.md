@@ -36,6 +36,8 @@ Or use the bundled Fedora podman container (TeX Live + bash-language-server + Em
 make image     # build the image (texexptopng-bash) — installs bash-language-server
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + bash-language-server
+make format    # format, then lint (rewrites files)
+make check     # the gate: fail on a format diff or a lint finding, rewrite nothing
 ```
 
 The image installs bash-language-server at `make image` time and copies the script onto

@@ -24,7 +24,8 @@ Requires `latex` and `dvipng` (TeX Live) on `PATH`.
 
 ## Build
 
-A Racket program (CLI via `racket/cmdline`); run directly or compile with `raco exe`.
+A Typed Racket program (CLI via `racket/cmdline`); run directly or compile with
+`raco exe`.
 
 ```sh
 racket src/texExpToPng.rkt --exp "E = 5" --size 800 --output out.png
@@ -35,6 +36,7 @@ Or use the bundled Fedora podman container (TeX Live + racket-langserver + Emacs
 
 ```sh
 make image     # build the image (texexptopng-racket) — raco exe compiles the CLI
+make format    # raco fmt, raco review, raco make (type-checks), raco test
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + racket-langserver
 ```

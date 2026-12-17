@@ -1,40 +1,56 @@
 #!/usr/bin/env zsh
-# Render a LaTeX/TeX math expression to a PNG via `latex` + `dvipng`.
-# zsh-shell port of the C texExpToPng CLI.
+# Renders a LaTeX/TeX math expression to a PNG: writes it into a standalone
+# LaTeX document, runs `latex`, then `dvipng`. Strict mode stops on an
+# unhandled failure; a failure the user should read is checked explicitly,
+# reported on stderr, and ends the script with exit status 1.
 set -euo pipefail
 
-expression=""
-file=""
-size=""
-output=""
-bg=""
-fg=""
+typeset expression=""
+typeset file=""
+typeset size=""
+typeset output=""
+typeset background=""
+typeset foreground=""
 
-while [[ $# -gt 0 ]]; do
+while (($#)); do
     case "$1" in
-        -e | --exp) expression="$2"; shift 2 ;;
-        -f | --file) file="$2"; shift 2 ;;
-        -s | --size) size="$2"; shift 2 ;;
-        -o | --output) output="$2"; shift 2 ;;
-        -b | --bg) bg="$2"; shift 2 ;;
-        -g | --fg) fg="$2"; shift 2 ;;
-        *) echo "unknown option: $1" >&2; exit 1 ;;
+    -e | --exp | -f | --file | -s | --size | -o | --output | -b | --bg | -g | --fg)
+        if [[ $# -lt 2 ]]; then
+            echo "$1 needs a value" >&2
+            exit 1
+        fi
+        case "$1" in
+        -e | --exp) expression="$2" ;;
+        -f | --file) file="$2" ;;
+        -s | --size) size="$2" ;;
+        -o | --output) output="$2" ;;
+        -b | --bg) background="$2" ;;
+        -g | --fg) foreground="$2" ;;
+        *)
+            echo "unhandled option: $1" >&2
+            exit 1
+            ;;
+        esac
+        shift 2
+        ;;
+    *)
+        echo "unknown option: $1" >&2
+        exit 1
+        ;;
     esac
 done
 
 if [[ -z "$expression" && -z "$file" ]]; then
     echo "one of --exp/-e or --file/-f is required" >&2
     exit 1
-fi
-if [[ -z "$size" || -z "$output" ]]; then
+elif [[ -z "$size" || -z "$output" ]]; then
     echo "--size and --output are required" >&2
     exit 1
-fi
-if [[ -n "$file" ]]; then
-    expression="$(cat "$file")"
+elif [[ -n "$file" ]]; then
+    expression="$(<"$file")"
 fi
 
-cat > formula.tex <<EOF
+cat >formula.tex <<EOF
 \documentclass{standalone}
 \usepackage{amsmath}
 \begin{document}
@@ -47,9 +63,13 @@ if ! latex formula.tex; then
     exit 1
 fi
 
-dvipng_args=(-D "$size" -T tight)
-[[ -n "$bg" ]] && dvipng_args+=(-bg "$bg")
-[[ -n "$fg" ]] && dvipng_args+=(-fg "$fg")
+typeset -a dvipng_args=(-D "$size" -T tight)
+if [[ -n "$background" ]]; then
+    dvipng_args+=(-bg "$background")
+fi
+if [[ -n "$foreground" ]]; then
+    dvipng_args+=(-fg "$foreground")
+fi
 dvipng_args+=(-o "$output" formula.dvi)
 
 if ! dvipng "${dvipng_args[@]}"; then

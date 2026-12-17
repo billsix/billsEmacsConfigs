@@ -37,6 +37,8 @@ Or use the bundled Fedora podman container (TeX Live + gopls + Emacs):
 make image     # build the image (texexptopng-go) — go-builds + caches deps
 make example   # render a sample expression to ./output/
 make shell     # dev shell with Emacs + gopls LSP
+make format    # format, then lint (rewrites files)
+make check     # the gate: fail on a format diff or a lint finding, rewrite nothing
 ```
 
 All building and dependency downloads happen at `make image` time (in the Dockerfile):

@@ -6,11 +6,6 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
 ENV DOTNET_NOLOGO=1
 ENV PATH="/root/.dotnet/tools:${PATH}"
 
-COPY entrypoint/format.sh /usr/local/bin
-COPY entrypoint/shell.sh /usr/local/bin
-COPY entrypoint/entrypoint.sh /
-
-
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
@@ -38,14 +33,21 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 # DotnetToolSettings.xml) and fails to install.
 RUN --mount=type=cache,target=/root/.nuget/packages \
     dotnet tool install --global csharp-ls --version 0.11.0
+# csharp-ls 0.11.0 targets .NET 8 and the image has only the .NET 10 runtime; let a
+# .NET app run on a newer major runtime when its own is absent.
+ENV DOTNET_ROLL_FORWARD=Major
 
-# Build stage: dotnet publish (pulls CommandLineParser from NuGet into the image)
-# → framework-dependent app. A wrapper puts `texExpToPng` on PATH.
-COPY texexptopng.csproj /root/texExpToPng/texexptopng.csproj
-COPY Program.cs /root/texExpToPng/Program.cs
-RUN --mount=type=cache,target=/root/.nuget/packages \
-    cd /root/texExpToPng && \
-    dotnet publish -c Release -o bin/publish && \
+COPY entrypoint/format.sh /usr/local/bin
+COPY entrypoint/shell.sh /usr/local/bin
+COPY entrypoint/entrypoint.sh /
+
+# Build stage: dotnet publish (pulls CommandLineParser from NuGet into the image, so
+# `make format` builds offline) -> framework-dependent app. A wrapper puts
+# `texExpToPng` on PATH. Code-style findings are left to `make format`, which fixes
+# them; failing the image on them here would stop `make format` from running.
+COPY texexptopng.csproj global.json .editorconfig Program.cs /root/texExpToPng/
+RUN cd /root/texExpToPng && \
+    dotnet publish -c Release -o bin/publish -p:EnforceCodeStyleInBuild=false && \
     printf '#!/usr/bin/env bash\nexec dotnet /root/texExpToPng/bin/publish/texExpToPng.dll "$@"\n' > /usr/local/bin/texExpToPng && \
     chmod +x /usr/local/bin/texExpToPng
 

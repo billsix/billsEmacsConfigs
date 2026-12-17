@@ -23,6 +23,12 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 
 SOURCE_FILES_TO_MOUNT = \
      -v ./src:/root/texExpToPng/src:Z \
+     -v ./.editorconfig:/root/texExpToPng/.editorconfig:Z \
+     -v ./.shellcheckrc:/root/texExpToPng/.shellcheckrc:Z \
+     -v ./entrypoint/entrypoint.sh:/root/texExpToPng/entrypoint/entrypoint.sh:Z \
+     -v ./entrypoint/format.sh:/root/texExpToPng/entrypoint/format.sh:Z \
+     -v ./entrypoint/shell.sh:/root/texExpToPng/entrypoint/shell.sh:Z \
+     -v ./entrypoint/install-shfmt.sh:/root/texExpToPng/entrypoint/install-shfmt.sh:Z \
 
 SHELL_SCRIPTS_TO_MOUNT = \
     -v ./entrypoint/shell.sh:/usr/local/bin/shell.sh:Z \
@@ -112,8 +118,8 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 
 .PHONY: format
-format: image ## Format the shell script with shfmt
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+format: image ## Format the shell scripts with shfmt, then lint them with ShellCheck
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -121,7 +127,7 @@ format: image ## Format the shell script with shfmt
 
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (runs the installed script)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 

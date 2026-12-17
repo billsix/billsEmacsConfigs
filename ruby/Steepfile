@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+
+target :app do
+  check "src"
+  signature "sig"
+  library "optparse"
+end

@@ -22,6 +22,7 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 
 
 SOURCE_FILES_TO_MOUNT = \
+     -v ./.mvn:/root/texExpToPng/.mvn:Z \
      -v ./pom.xml:/root/texExpToPng/pom.xml:Z \
      -v ./src:/root/texExpToPng/src:Z \
 
@@ -114,15 +115,23 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 .PHONY: format
 format: image ## Format the Java code with google-java-format
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
 		/usr/local/bin/format.sh
 
+.PHONY: check
+check: image ## Gate: fail if google-java-format would change a file (rewrites nothing)
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
+		--entrypoint /bin/bash \
+		$(FILES_TO_MOUNT) \
+		$(CONTAINER_NAME) \
+		/usr/local/bin/format.sh --check
+
 .PHONY: example
 example: image ## Render the sample expression to ./output/ (uses the image's prebuilt jar)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 
