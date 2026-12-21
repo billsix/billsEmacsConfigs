@@ -46,6 +46,10 @@ clones of `c/` adapted per language.
   one pass: `make image && make update-emacs-packages` in each dir that has a Makefile
   (skips `tasks/`), running all of them and exiting non-zero if any failed. Needs
   network. Review + commit the staged `elpa/` trees it leaves per folder.
+- **Markdown** is wrapped at 88 columns by mdformat (root `.mdformat.toml`,
+  `.mdformat-exclude`). There is no repo-level `make format`: run
+  `bash tools/format-markdown.sh` from the root (`tools/install-mdformat.sh` installs
+  the pinned mdformat), as imps does.
 - Nested podman runs auto-apply `--cgroups=disabled` via each Makefile's
   `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see
   `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`).

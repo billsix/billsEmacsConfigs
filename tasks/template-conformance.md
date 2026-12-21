@@ -1,33 +1,24 @@
 # Container template conformance: python format.sh, .dockerignore, Markdown note
 
-**Status:** in progress (fleet check, William Emerison Six <billsix@gmail.com>,
-2026-12-21: "go ahead with the fleet conformance check")
-
-**Priority:** 4
-
-**Difficulty:** 2
+**Completed:** 2026-12-21, on branch `template-conformance-2026-12-21` (fleet check,
+William Emerison Six <billsix@gmail.com>: "go ahead with the fleet conformance check").
 
 **Source:** github.com/billsix/runClaudeInContainer
-`tasks/review/2026/12/21/fleet-template-conformance.md`, findings 1 and 5 and
-"Deliberate variations" (billsEmacsConfigs).
+`tasks/review/2026/12/21/fleet-template-conformance.md`, findings 1 and 5.
 
-## BLUF
+## What was done
 
-`python/entrypoint/format.sh` runs `ruff check --fix` then `ruff format`, so a lint
-failure exits 0. Thirteen language containers copy `src/` with no `.dockerignore`, so
-every build sends the 28 MB vendored `elpa/` and any build output to the builder. The
-Markdown is formatted from the root by `tools/format-markdown.sh`, which `CLAUDE.md`
-does not say. Done means all three are fixed.
+- `python/entrypoint/format.sh` runs `ruff check --fix` and `ruff format` with the
+  `status=0; … || status=1; exit $status` shape, so a lint failure is no longer hidden
+  by a successful format.
+- A `.dockerignore` in each of the 13 language folders whose `Dockerfile` copies `src/`:
+  `.git`, `output`, `**/elpa`, `*.tar`, and the language's build folders from its
+  `.gitignore` (none of them a `COPY` source, checked against each `Dockerfile`).
+- `CLAUDE.md`: the Markdown is formatted from the root with `tools/format-markdown.sh`.
 
-## Plan
+## Verification
 
-1. `python/entrypoint/format.sh`: run both steps, fail if either did.
-2. A `.dockerignore` in `c`, `cpp`, `haskell`, `java`, `kotlin`, `ocaml`, `python`,
-   `racket`, `rust`, `scala`, `swift`, `typescript`, `zig`: `.git`, `output`, `**/elpa`
-   and the language's build folders from its `.gitignore`, none of them a `COPY` source.
-3. `CLAUDE.md`: how the Markdown is formatted.
-4. Build the python image; run its `format.sh`, and once with a failing `ruff`.
-
-## Open questions
-
-None.
+`make image` in `python/` built with the new `.dockerignore`. In that image, `format.sh`
+exits 0 on the tree and changes nothing; with a probe file holding an undefined name in
+`src/`, `ruff check` reports F821 and `format.sh` exits 1. The other twelve images were
+not rebuilt: their `.dockerignore` excludes no path their `Dockerfile` copies.
