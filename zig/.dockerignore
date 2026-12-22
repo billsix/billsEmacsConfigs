@@ -1,0 +1,9 @@
+# Build context: the Dockerfile COPYs src/ and named files only. Keep the vendored
+# Emacs packages, built output and the language's build folders out of it.
+.git
+output
+**/elpa
+*.tar
+zig-cache
+.zig-cache
+zig-out
