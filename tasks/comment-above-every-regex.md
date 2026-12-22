@@ -1,26 +1,26 @@
 # A comment above every regular expression
 
-**Status:** in progress
+**Completed:** 2026-12-22, on branch `regex-comments-2026-12-22` (William Emerison Six
+<billsix@gmail.com>, 2026-12-22: approved the fan-out,
+`tasks/archive/2026/12/22/comment-above-every-regex-fan-out.md` in
+github.com/billsix/runClaudeInContainer).
 
-**Priority:** 6
+## What was done
 
-**Difficulty:** 2
+Every regular expression in this repository's own code got a plain-words comment above
+it, per "A regular expression gets a comment above it" in
+github.com/billsix/runClaudeInContainer `tasks/reference/code-style-conventions.md`.
+`tasks/adhoc/comment-above-every-regex/discover.sh` (the fan-out's discovery script,
+plus `--extended-regexp` and the C, JavaScript and Emacs Lisp idioms) listed 20 sites in
+`data/regex-sites.txt`; 20 comments were added. The script and its list were removed
+when this task was archived; they are in the work commit.
 
-**Part of:** `tasks/comment-above-every-regex-fan-out.md` in
-github.com/billsix/runClaudeInContainer (approved by William Emerison Six
-<billsix@gmail.com>, 2026-12-22).
+- The 20 sites are the `help` targets of the 20 language folders' `Makefile`s, each a
+  `grep --extended-regexp` that lists the targets with a `## description` comment; each
+  comment went above `.PHONY: help`, outside the recipe.
+- Excluded beyond the fan-out's standing exclusions: every folder's vendored `elpa/`.
 
-## BLUF
+## Verification
 
-Put a plain-words comment above every regular expression in this repository's own code,
-saying what it matches and why. The rule is "A regular expression gets a comment above
-it" in github.com/billsix/runClaudeInContainer
-`tasks/reference/code-style-conventions.md`. Done means every site that
-`tasks/adhoc/comment-above-every-regex/discover.sh` lists has such a comment, or is
-recorded here as a false positive or out of scope.
-
-## Context
-
-- Out of scope: vendored third-party code, Markdown, `tasks/review/` records, archived
-  tasks.
-- Three commits: this task, the comments with the done-record, the archive move.
+`make -C <folder> help` still prints the target list in all 20 folders. No code that
+runs was changed, so no image was built.
