@@ -50,8 +50,8 @@ clones of `c/` adapted per language.
   `.mdformat-exclude`). There is no repo-level `make format`: run
   `bash tools/format-markdown.sh` from the root (`tools/install-mdformat.sh` installs
   the pinned mdformat), as imps does.
-- Nested podman runs auto-apply `--cgroups=disabled` via each Makefile's
-  `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see
+- Nested podman runs auto-apply `--cgroups=disabled` where the cgroup tree is read-only
+  via each Makefile's `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`; see
   `github.com/billsix/runClaudeInContainer:entrypoint/dotfiles/.claude/CLAUDE.md`).
 
 ## Tasks
