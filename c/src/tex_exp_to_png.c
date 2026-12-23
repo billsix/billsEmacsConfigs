@@ -5,7 +5,7 @@
 
 _Noreturn void fatal_error(void) { exit(EXIT_FAILURE); }
 
-gchar* read_file(const char* filename) {
+static gchar* read_file(const char* filename) {
   gchar* contents = NULL;
   gsize length;
   GError* error = NULL;
@@ -17,7 +17,7 @@ gchar* read_file(const char* filename) {
   return contents;
 }
 
-void print_usage(const gchar* progname) {
+static void print_usage(const gchar* progname) {
   g_print("Usage:\n");
   g_print("  %s --exp \"E = 5 + m*c^2\" --size 800 --output output.png\n",
           progname);
