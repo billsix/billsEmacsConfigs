@@ -78,8 +78,9 @@ the personal template, github.com/billsix/dotfiles branch
 ### Left alone
 
 - **The bare `cd` in the c, cpp, haskell, python and rust entrypoints** (SC2164): those
-  languages are covered by `tasks/apply-naming-and-scope-rules-per-language.md`, not
-  this task.
+  languages are covered by
+  `tasks/archive/2026/12/23/apply-naming-and-scope-rules-per-language.md`, not this
+  task.
 - **detekt runs without type resolution**: detekt-cli 1.23.8 is built against Kotlin
   2.0.21 and the build uses 2.2.20, so its type-resolved rules (`NoNameShadowing`) are
   off until a detekt for 2.2 ships.
