@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (Python, Rust, C++, C, Haskell, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (branch `naming-and-scope-2026-12-23`)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -90,7 +90,17 @@ This task keeps the repository's other shell scripts.
   type-check or build, tests), and record the result.
 - [ ] Write the done-record: what changed, what was left alone and why, per language.
 
-## Open questions
+## Decisions (2026-12-23)
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-23, with open questions
+left to the agent's discretion. The agent decided:
+
+1. **In scope:** the example projects whose language had a guide before 2026-12-16 (C,
+   C++, Haskell, Python, Rust), `update-all-emacs-packages.sh`, and the `entrypoint/`
+   scripts added since 2026-11-26.
+2. **Out:** the other fifteen example projects, which were brought up to their
+   language's guide on 2026-12-16
+   (`tasks/archive/2026/12/16/apply-language-coding-standards.md`); `tools/`, which
+   holds copies of the fleet's shared scripts; Emacs Lisp.
+3. **The examples are ports of one program,** so a change that would make one differ in
+   shape from its siblings needs a reason from that language's standard.
