@@ -6,7 +6,8 @@ expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. 
 C original, written with `scopt`.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/scala-coding-standard.md` (every `val` and `def` carries its type).
+`tasks/reference/coding-standards/scala-coding-standard.md` (every `val` and `def`
+carries its type).
 
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (Metals LSP). No
 dependency on the sibling folders.

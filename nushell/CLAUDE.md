@@ -9,7 +9,8 @@ C original as a Nushell script.
 dependency on the sibling folders.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/nushell-coding-standard.md`. Read it before changing the Nushell.
+`tasks/reference/coding-standards/nushell-coding-standard.md`. Read it before changing
+the Nushell.
 
 ## Status
 

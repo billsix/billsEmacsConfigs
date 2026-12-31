@@ -6,8 +6,8 @@ expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. 
 C original, written with `clikt`.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/kotlin-coding-standard.md` (every binding carries its type, delegated
-properties and expression-bodied functions included).
+`tasks/reference/coding-standards/kotlin-coding-standard.md` (every binding carries its
+type, delegated properties and expression-bodied functions included).
 
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/`
 (kotlin-language-server LSP). No dependency on the sibling folders.

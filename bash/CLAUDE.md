@@ -6,8 +6,8 @@ expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. 
 C original as a shell script.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/shell-coding-standard.md`, with `shell-and-gate-scripts.md` for
-`entrypoint/format.sh`.
+`tasks/reference/coding-standards/shell-coding-standard.md`, with
+`shell-and-gate-scripts.md` for `entrypoint/format.sh`.
 
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (bash-language-server
 LSP). No dependency on the sibling folders.

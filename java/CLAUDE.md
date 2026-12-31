@@ -6,8 +6,8 @@ expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. 
 C original, written with `picocli`.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/java-coding-standard.md` (every local carries its declared type; no
-`var`).
+`tasks/reference/coding-standards/java-coding-standard.md` (every local carries its
+declared type; no `var`).
 
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (Eclipse JDT LS via
 lsp-java). No dependency on the sibling folders.

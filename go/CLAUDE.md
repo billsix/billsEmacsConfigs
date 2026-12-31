@@ -6,7 +6,8 @@ expression to a PNG: wrap in a `standalone` LaTeX doc → `latex` → `dvipng`. 
 C original, written idiomatically with `spf13/pflag`.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/go-coding-standard.md` (every binding carries its type: `var x T = …`).
+`tasks/reference/coding-standards/go-coding-standard.md` (every binding carries its
+type: `var x T = …`).
 
 **Standalone:** own Dockerfile, Makefile, and vendored `.emacs.d/` (gopls LSP). No
 dependency on the sibling language folders.
