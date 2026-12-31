@@ -10,11 +10,12 @@ on the sibling folders.
 
 ## Coding standard
 
-github.com/billsix/runClaudeInContainer `tasks/reference/zig-coding-standard.md`.
-`make format` is the gate: `zig fmt`, `zig build`, `zig build test`; it fails if any
-step fails. Error strategy: helpers return errors (`parseArgs` an explicit `ParseError`
-set, the rest inferred); only `main` reports and exits. Memory comes from the process
-arena (`std.process.Init.arena`), freed at exit.
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/zig-coding-standard.md`. `make format` is the gate:
+`zig fmt`, `zig build`, `zig build test`; it fails if any step fails. Error strategy:
+helpers return errors (`parseArgs` an explicit `ParseError` set, the rest inferred);
+only `main` reports and exits. Memory comes from the process arena
+(`std.process.Init.arena`), freed at exit.
 
 ## Status
 

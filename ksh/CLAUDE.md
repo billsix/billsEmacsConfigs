@@ -10,12 +10,13 @@ LSP). No dependency on the sibling folders.
 
 ## Coding standard
 
-github.com/billsix/runClaudeInContainer `tasks/reference/shell-coding-standard.md`.
-`make format` is the gate: shfmt rewrites the scripts (options in `.editorconfig`), then
-ShellCheck lints them (optional checks in `.shellcheckrc`); it fails if either step
-fails. Error strategy: strict mode, and every failure goes through `die`, which prints
-one line to stderr and exits 1. Every function uses ksh93's `function name {` form so
-its `typeset` variables are local.
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/shell-coding-standard.md`. `make format` is the gate:
+shfmt rewrites the scripts (options in `.editorconfig`), then ShellCheck lints them
+(optional checks in `.shellcheckrc`); it fails if either step fails. Error strategy:
+strict mode, and every failure goes through `die`, which prints one line to stderr and
+exits 1. Every function uses ksh93's `function name {` form so its `typeset` variables
+are local.
 
 ## Status
 

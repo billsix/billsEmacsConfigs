@@ -9,7 +9,8 @@ C original (the Lisp of the collection).
 No dependency on the sibling folders.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/racket-coding-standard.md`. Read it before changing the Racket.
+`tasks/reference/coding-standards/racket-coding-standard.md`. Read it before changing
+the Racket.
 
 ## Status
 

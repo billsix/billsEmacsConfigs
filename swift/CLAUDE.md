@@ -10,12 +10,13 @@ eglot). No dependency on the sibling folders.
 
 ## Coding standard
 
-github.com/billsix/runClaudeInContainer `tasks/reference/swift-coding-standard.md`.
-`make format` is the gate: `swift format` rewrites and then lints `--strict`
-(`.swift-format`), SwiftLint lints `--strict` (`.swiftlint.yml`, which carries the
-annotate-every-binding rule), and `swift build` compiles with warnings as errors; it
-fails if any step fails or a tool is missing. Error strategy: the nested `execute`
-throws `ToolFailure`; `run()` reports it and throws `ExitCode(1)`.
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/swift-coding-standard.md`. `make format` is the gate:
+`swift format` rewrites and then lints `--strict` (`.swift-format`), SwiftLint lints
+`--strict` (`.swiftlint.yml`, which carries the annotate-every-binding rule), and
+`swift build` compiles with warnings as errors; it fails if any step fails or a tool is
+missing. Error strategy: the nested `execute` throws `ToolFailure`; `run()` reports it
+and throws `ExitCode(1)`.
 
 ## Status
 

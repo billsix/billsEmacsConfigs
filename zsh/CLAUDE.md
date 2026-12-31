@@ -9,8 +9,8 @@ C original as a shell script.
 LSP). No dependency on the sibling folders.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/shell-coding-standard.md` (bash first, zsh as a delta). Read it before
-changing the script.
+`tasks/reference/coding-standards/shell-coding-standard.md` (bash first, zsh as a
+delta). Read it before changing the script.
 
 ## Status
 

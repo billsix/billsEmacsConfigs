@@ -10,14 +10,14 @@ eglot). No dependency on the sibling folders.
 
 ## Coding standard
 
-github.com/billsix/runClaudeInContainer `tasks/reference/csharp-coding-standard.md`.
-`make format` is the gate: `dotnet format` (style decisions in `.editorconfig`), then
-`dotnet build`, which treats every warning, analyzer and code-style finding included, as
-an error; it fails if either step fails. The image's `dotnet publish` skips the
-code-style findings (`-p:EnforceCodeStyleInBuild=false`): `make format` rebuilds the
-image first, and a style finding there would stop it before `dotnet format` could fix
-it. Error strategy: `Run` throws `ToolFailedException`; `Execute` reports it and returns
-exit status 1.
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/csharp-coding-standard.md`. `make format` is the gate:
+`dotnet format` (style decisions in `.editorconfig`), then `dotnet build`, which treats
+every warning, analyzer and code-style finding included, as an error; it fails if either
+step fails. The image's `dotnet publish` skips the code-style findings
+(`-p:EnforceCodeStyleInBuild=false`): `make format` rebuilds the image first, and a
+style finding there would stop it before `dotnet format` could fix it. Error strategy:
+`Run` throws `ToolFailedException`; `Execute` reports it and returns exit status 1.
 
 ## Status
 

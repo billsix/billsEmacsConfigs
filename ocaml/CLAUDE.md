@@ -9,7 +9,8 @@ C original, written with `cmdliner`.
 No dependency on the sibling folders.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/ocaml-coding-standard.md`. Read it before changing the OCaml.
+`tasks/reference/coding-standards/ocaml-coding-standard.md`. Read it before changing the
+OCaml.
 
 ## Status
 

@@ -10,12 +10,13 @@ C original, written with `commander`.
 
 ## Coding standard
 
-github.com/billsix/runClaudeInContainer `tasks/reference/typescript-coding-standard.md`,
-on its npm fallback (the project stays on Node): exact versions in `package.json`, a
-committed `package-lock.json` installed with `npm ci --ignore-scripts`. `make format` is
-the gate: prettier rewrites, `tsc --noEmit` type-checks (strict extras in
-`tsconfig.json`), ESLint + typescript-eslint lints (`eslint.config.js`); it fails if any
-step fails. Error strategy: `run` throws `ToolFailedError`; `main` reports it and sets
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/typescript-coding-standard.md`, on its npm fallback
+(the project stays on Node): exact versions in `package.json`, a committed
+`package-lock.json` installed with `npm ci --ignore-scripts`. `make format` is the gate:
+prettier rewrites, `tsc --noEmit` type-checks (strict extras in `tsconfig.json`), ESLint
+\+ typescript-eslint lints (`eslint.config.js`); it fails if any step fails. Error
+strategy: `run` throws `ToolFailedError`; `main` reports it and sets
 `process.exitCode = 1`.
 
 ## Status

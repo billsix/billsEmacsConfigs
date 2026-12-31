@@ -9,7 +9,8 @@ C original as a Ruby script.
 dependency on the sibling folders.
 
 **Coding standard:** github.com/billsix/runClaudeInContainer
-`tasks/reference/ruby-coding-standard.md`. Read it before changing the Ruby.
+`tasks/reference/coding-standards/ruby-coding-standard.md`. Read it before changing the
+Ruby.
 
 ## Status
 
